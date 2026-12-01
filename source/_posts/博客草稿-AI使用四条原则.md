@@ -1,5 +1,5 @@
 ---
-title: 博客草稿-AI使用四条原则
+title: AI使用心得总结
 date: 2026-12-01 21:12:00
 categories:
   - 随笔
