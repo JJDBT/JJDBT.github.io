@@ -12,6 +12,9 @@ const { spawn } = require("child_process");
 const ROOT = path.resolve(__dirname, "..");
 const POSTS_DIR = path.join(ROOT, "source", "_posts");
 const HTML_PATH = path.join(__dirname, "admin.html");
+const DATA_DIR = path.join(ROOT, "source", "_data");
+const FRIENDS_FILE = path.join(DATA_DIR, "friends.yml");
+const FRIENDS_IMG_DIR = path.join(ROOT, "source", "tupian", "friends");
 const PORT = Number(process.env.ADMIN_PORT || 4321);
 const SITE_PORT = 4000;
 
@@ -19,6 +22,57 @@ const DEFAULT_CATEGORIES = ["二次元", "开发", "网安", "工具", "随笔"]
 
 let previewProc = null;
 
+
+/* ---------------- 友人帐：极简 YAML 读写 ---------------- */
+
+function readFriends() {
+  if (!fs.existsSync(FRIENDS_FILE)) return [];
+  const text = fs.readFileSync(FRIENDS_FILE, "utf8").replace(/^\uFEFF/, "");
+  const out = [];
+  let cur = null;
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.replace(/\s+$/, "");
+    if (!line || /^\s*#/.test(line)) continue;
+    const item = /^\s*-\s+(.*)$/.exec(line);
+    if (item) {
+      cur = {};
+      out.push(cur);
+      const kv = /^([A-Za-z_][\w-]*)\s*:\s*(.*)$/.exec(item[1]);
+      if (kv) cur[kv[1]] = kv[2].trim();
+      continue;
+    }
+    const kv = /^\s+([A-Za-z_][\w-]*)\s*:\s*(.*)$/.exec(line);
+    if (kv && cur) cur[kv[1]] = kv[2].trim();
+  }
+  return out.filter(function (f) { return f.name || f.url; }).map(function (f) {
+    return {
+      name: f.name || "",
+      url: f.url || "",
+      desc: f.desc || "",
+      avatar: f.avatar || ""
+    };
+  });
+}
+
+function writeFriends(list) {
+  if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+  const head = "# 友人帐数据\n# 由管理面板维护，也可以直接编辑这个文件\n\n";
+  const body = list.map(function (f) {
+    // 值里有特殊字符时加引号
+    const q = function (v) {
+      const s = String(v == null ? "" : v);
+      if (!s) return "";
+      if (/^[\s]|[\s]$|[:#\-\[\]{}&*!|>'"%@`]/.test(s)) return JSON.stringify(s);
+      return s;
+    };
+    const lines = ["- name: " + q(f.name)];
+    lines.push("  url: " + q(f.url));
+    if (f.desc) lines.push("  desc: " + q(f.desc));
+    if (f.avatar) lines.push("  avatar: " + q(f.avatar));
+    return lines.join("\n");
+  }).join("\n");
+  fs.writeFileSync(FRIENDS_FILE, head + body + "\n", "utf8");
+}
 /* ---------------- 工具 ---------------- */
 
 function json(res, code, obj) {
@@ -481,6 +535,54 @@ const server = http.createServer(async (req, res) => {
       return json(res, r.ok ? 200 : 500, r);
     }
 
+    /* ---------- 友人帐 ---------- */
+    if (p === "/api/friends" && req.method === "GET") {
+      return json(res, 200, { ok: true, list: readFriends() });
+    }
+
+    if (p === "/api/friends/save" && req.method === "POST") {
+      const payload = JSON.parse(await readBody(req));
+      const list = Array.isArray(payload.list) ? payload.list : [];
+      const clean = list.map(function (f) {
+        return {
+          name: String(f.name || "").trim(),
+          url: String(f.url || "").trim(),
+          desc: String(f.desc || "").trim(),
+          avatar: String(f.avatar || "").trim()
+        };
+      }).filter(function (f) { return f.name && f.url; });
+
+      for (const f of clean) {
+        if (!/^https?:\/\//i.test(f.url)) {
+          return json(res, 400, { ok: false, error: "链接必须以 http:// 或 https:// 开头：" + f.url });
+        }
+      }
+      try {
+        writeFriends(clean);
+      } catch (e) {
+        return json(res, 500, { ok: false, error: "写入失败：" + e.message });
+      }
+      return json(res, 200, { ok: true, count: clean.length, file: FRIENDS_FILE });
+    }
+
+    /* 友人帐头像上传：存到 source/tupian/friends/ */
+    if (p === "/api/friends/avatar" && req.method === "POST") {
+      const payload = JSON.parse(await readBody(req));
+      const dataUrl = String(payload.data || "");
+      const m = /^data:image\/([a-z0-9+.-]+);base64,(.+)$/i.exec(dataUrl);
+      if (!m) return json(res, 400, { ok: false, error: "图片格式不对" });
+
+      const extMap = { jpeg: "jpg", jpg: "jpg", png: "png", webp: "webp", gif: "gif" };
+      const ext = extMap[m[1].toLowerCase()] || "png";
+      const buf = Buffer.from(m[2], "base64");
+      if (buf.length > 3 * 1024 * 1024) return json(res, 400, { ok: false, error: "图片太大了（上限 3MB）" });
+
+      if (!fs.existsSync(FRIENDS_IMG_DIR)) fs.mkdirSync(FRIENDS_IMG_DIR, { recursive: true });
+      const base = String(payload.name || "avatar").replace(/[^\w\u4e00-\u9fa5-]/g, "").slice(0, 24) || "avatar";
+      const fname = base + "-" + Date.now().toString(36) + "." + ext;
+      fs.writeFileSync(path.join(FRIENDS_IMG_DIR, fname), buf);
+      return json(res, 200, { ok: true, path: "/tupian/friends/" + fname, bytes: buf.length });
+    }
     if (p === "/api/open" && req.method === "POST") {
       const payload = JSON.parse((await readBody(req)) || "{}");
       const target = payload.target || `http://127.0.0.1:${SITE_PORT}/`;

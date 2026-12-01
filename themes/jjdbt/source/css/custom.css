@@ -1294,3 +1294,135 @@ html:not(.js) [data-reveal] {
     transition: none !important;
   }
 }
+/* =========================================================
+   友人帐：真实头像
+   原结构是 64px 光环 + 60px 内圈，头像要盖住内圈但露出光环
+   ========================================================= */
+.friend-avatar-img {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 60px;
+  height: 60px;
+  margin: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 2;
+  background: #f0f4e8;
+}
+.friend-card:hover .friend-avatar-img {
+  transform: scale(1.05);
+  transition: transform 0.3s ease;
+}
+@media (max-width: 760px) {
+  .friend-avatar-img { top: 2px; left: 2px; width: 60px; height: 60px; }
+}
+
+/* =========================================================
+   关于页 · 找到我（紧凑版）
+   ========================================================= */
+.about-find-title { margin-bottom: 20px; }
+
+.find-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 620px;
+}
+
+.find-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 17px;
+  border: 1px solid rgba(175, 165, 205, 0.26);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+  text-align: left;
+  text-decoration: none;
+  font-family: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 0.9, 0.28, 1),
+              box-shadow 0.28s ease,
+              border-color 0.28s ease,
+              background 0.28s ease;
+}
+.find-tile:hover {
+  transform: translateY(-3px);
+  background: #fff;
+  border-color: rgba(255, 158, 196, 0.45);
+  box-shadow: 0 10px 24px rgba(150, 130, 180, 0.16);
+}
+.find-tile:active { transform: translateY(-1px); }
+
+/* 图标 */
+.find-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  transition: transform 0.34s cubic-bezier(0.22, 0.9, 0.28, 1);
+}
+.find-github .find-icon {
+  background: linear-gradient(140deg, #2f2740, #4a3d5c);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(47, 39, 64, 0.28);
+}
+.find-mail .find-icon {
+  background: linear-gradient(140deg, #ff9ec4, #c9a7ff);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(255, 130, 180, 0.34);
+}
+.find-icon svg { width: 19px; height: 19px; }
+.find-tile:hover .find-icon { transform: rotate(-8deg) scale(1.07); }
+
+/* 文字 */
+.find-body { min-width: 0; flex: 1; }
+.find-body b {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #35284a;
+  letter-spacing: 0.2px;
+  line-height: 1.3;
+}
+.find-body small {
+  display: block;
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: #9b93ad;
+  line-height: 1.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.find-mail .find-body small { color: #b08bb0; }
+
+/* 右侧小箭头 */
+.find-go {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: #c3b8d6;
+  transition: transform 0.26s ease, color 0.26s ease;
+}
+.find-tile:hover .find-go { transform: translate(2px, -2px); color: #ff6fa8; }
+.find-mail:hover .find-go { transform: scale(1.15); }
+
+/* 复制成功 */
+.find-tile.is-copied { border-color: rgba(76, 175, 125, 0.5); }
+.find-tile.is-copied .find-go { color: #34a06a; transform: scale(1.1); }
+
+/* 手机：单列，更紧凑 */
+@media (max-width: 900px) {
+  .find-grid { grid-template-columns: 1fr; gap: 10px; max-width: none; }
+  .find-tile { padding: 13px 14px; gap: 11px; border-radius: 12px; }
+  .find-icon { width: 36px; height: 36px; border-radius: 10px; }
+  .find-icon svg { width: 17px; height: 17px; }
+  .find-body b { font-size: 13.5px; }
+  .find-body small { font-size: 11px; }
+}

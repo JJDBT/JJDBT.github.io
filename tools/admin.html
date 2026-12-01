@@ -168,7 +168,101 @@
 
   .hint { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
   .hint code { background: rgba(120,198,255,.14); padding: 1px 6px; border-radius: 5px; font-size: 11.5px; }
-</style>
+
+/* ===== 页签 ===== */
+.tabs { display: flex; gap: 6px; margin-left: auto; margin-right: 16px; }
+.tab {
+  padding: 7px 16px;
+  border: 1px solid rgba(150, 140, 185, 0.3);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  color: #6d6186;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.tab:hover { background: #fff; border-color: rgba(255, 158, 196, 0.5); }
+.tab.on {
+  background: linear-gradient(135deg, #c9a7ff, #ff9ec4);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(200, 160, 220, 0.35);
+}
+
+.grid-single { display: block; }
+
+/* ===== 友人帐编辑 ===== */
+.friends-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+
+.friend-row {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 14px;
+  align-items: start;
+  padding: 14px;
+  border: 1px solid rgba(170, 160, 200, 0.24);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.55);
+}
+.friend-avatar-box {
+  position: relative;
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e8e0f5, #f5e0ec);
+  display: grid; place-items: center;
+  font-size: 22px; font-weight: 700; color: #9b8fb5;
+  cursor: pointer;
+  border: 1px dashed rgba(160, 145, 195, 0.5);
+}
+.friend-avatar-box img { width: 100%; height: 100%; object-fit: cover; }
+.friend-avatar-box:hover { border-color: #c9a7ff; }
+
+.friend-fields { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.friend-fields input {
+  width: 100%;
+  padding: 8px 11px;
+  border: 1px solid rgba(170, 160, 200, 0.3);
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  background: #fff;
+}
+.friend-fields input:focus {
+  outline: none;
+  border-color: #c9a7ff;
+  box-shadow: 0 0 0 3px rgba(201, 167, 255, 0.15);
+}
+
+.friend-del {
+  width: 32px; height: 32px;
+  border: none; border-radius: 8px;
+  background: rgba(255, 110, 130, 0.1);
+  color: #e05a72;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.friend-del:hover { background: rgba(255, 110, 130, 0.2); transform: scale(1.06); }
+
+.friend-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: #b0a8c4;
+  font-size: 13px;
+  border: 1px dashed rgba(170, 160, 200, 0.35);
+  border-radius: 12px;
+}
+
+@media (max-width: 760px) {
+  .friend-row { grid-template-columns: 52px 1fr; }
+  .friend-avatar-box { width: 52px; height: 52px; font-size: 18px; }
+  .friend-del { grid-column: 2; justify-self: end; }
+  .tabs { margin-right: 8px; }
+  .tab { padding: 6px 13px; font-size: 12px; }
+}</style>
 
 <style id="tagDistinguish">
 /* 本文已选标签：实心粉色 */
@@ -207,7 +301,101 @@
 .field .cnt.gray { background: #e8ebf3; color: #8a8fa3; font-weight: 500; }
 .field-note { margin-left: 8px; font-size: 11px; color: #a8adbd; font-weight: 400; }
 h2 .cnt.gray { font-size: 11px; padding: 1px 8px; }
-</style>
+
+/* ===== 页签 ===== */
+.tabs { display: flex; gap: 6px; margin-left: auto; margin-right: 16px; }
+.tab {
+  padding: 7px 16px;
+  border: 1px solid rgba(150, 140, 185, 0.3);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  color: #6d6186;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.tab:hover { background: #fff; border-color: rgba(255, 158, 196, 0.5); }
+.tab.on {
+  background: linear-gradient(135deg, #c9a7ff, #ff9ec4);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(200, 160, 220, 0.35);
+}
+
+.grid-single { display: block; }
+
+/* ===== 友人帐编辑 ===== */
+.friends-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+
+.friend-row {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 14px;
+  align-items: start;
+  padding: 14px;
+  border: 1px solid rgba(170, 160, 200, 0.24);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.55);
+}
+.friend-avatar-box {
+  position: relative;
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e8e0f5, #f5e0ec);
+  display: grid; place-items: center;
+  font-size: 22px; font-weight: 700; color: #9b8fb5;
+  cursor: pointer;
+  border: 1px dashed rgba(160, 145, 195, 0.5);
+}
+.friend-avatar-box img { width: 100%; height: 100%; object-fit: cover; }
+.friend-avatar-box:hover { border-color: #c9a7ff; }
+
+.friend-fields { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.friend-fields input {
+  width: 100%;
+  padding: 8px 11px;
+  border: 1px solid rgba(170, 160, 200, 0.3);
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  background: #fff;
+}
+.friend-fields input:focus {
+  outline: none;
+  border-color: #c9a7ff;
+  box-shadow: 0 0 0 3px rgba(201, 167, 255, 0.15);
+}
+
+.friend-del {
+  width: 32px; height: 32px;
+  border: none; border-radius: 8px;
+  background: rgba(255, 110, 130, 0.1);
+  color: #e05a72;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.friend-del:hover { background: rgba(255, 110, 130, 0.2); transform: scale(1.06); }
+
+.friend-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: #b0a8c4;
+  font-size: 13px;
+  border: 1px dashed rgba(170, 160, 200, 0.35);
+  border-radius: 12px;
+}
+
+@media (max-width: 760px) {
+  .friend-row { grid-template-columns: 52px 1fr; }
+  .friend-avatar-box { width: 52px; height: 52px; font-size: 18px; }
+  .friend-del { grid-column: 2; justify-self: end; }
+  .tabs { margin-right: 8px; }
+  .tab { padding: 6px 13px; font-size: 12px; }
+}</style>
 
 <style id="dateRowStyle">
 .date-row { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
@@ -227,7 +415,101 @@ h2 .cnt.gray { font-size: 11px; padding: 1px 8px; }
   box-shadow: 0 0 0 3px rgba(255,158,196,.15);
 }
 .date-row .btn-ghost { white-space: nowrap; }
-</style>
+
+/* ===== 页签 ===== */
+.tabs { display: flex; gap: 6px; margin-left: auto; margin-right: 16px; }
+.tab {
+  padding: 7px 16px;
+  border: 1px solid rgba(150, 140, 185, 0.3);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  color: #6d6186;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.tab:hover { background: #fff; border-color: rgba(255, 158, 196, 0.5); }
+.tab.on {
+  background: linear-gradient(135deg, #c9a7ff, #ff9ec4);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(200, 160, 220, 0.35);
+}
+
+.grid-single { display: block; }
+
+/* ===== 友人帐编辑 ===== */
+.friends-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+
+.friend-row {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 14px;
+  align-items: start;
+  padding: 14px;
+  border: 1px solid rgba(170, 160, 200, 0.24);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.55);
+}
+.friend-avatar-box {
+  position: relative;
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e8e0f5, #f5e0ec);
+  display: grid; place-items: center;
+  font-size: 22px; font-weight: 700; color: #9b8fb5;
+  cursor: pointer;
+  border: 1px dashed rgba(160, 145, 195, 0.5);
+}
+.friend-avatar-box img { width: 100%; height: 100%; object-fit: cover; }
+.friend-avatar-box:hover { border-color: #c9a7ff; }
+
+.friend-fields { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.friend-fields input {
+  width: 100%;
+  padding: 8px 11px;
+  border: 1px solid rgba(170, 160, 200, 0.3);
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  background: #fff;
+}
+.friend-fields input:focus {
+  outline: none;
+  border-color: #c9a7ff;
+  box-shadow: 0 0 0 3px rgba(201, 167, 255, 0.15);
+}
+
+.friend-del {
+  width: 32px; height: 32px;
+  border: none; border-radius: 8px;
+  background: rgba(255, 110, 130, 0.1);
+  color: #e05a72;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.friend-del:hover { background: rgba(255, 110, 130, 0.2); transform: scale(1.06); }
+
+.friend-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: #b0a8c4;
+  font-size: 13px;
+  border: 1px dashed rgba(170, 160, 200, 0.35);
+  border-radius: 12px;
+}
+
+@media (max-width: 760px) {
+  .friend-row { grid-template-columns: 52px 1fr; }
+  .friend-avatar-box { width: 52px; height: 52px; font-size: 18px; }
+  .friend-del { grid-column: 2; justify-self: end; }
+  .tabs { margin-right: 8px; }
+  .tab { padding: 6px 13px; font-size: 12px; }
+}</style>
 
 <style id="delStyle">
 .post-item { position: relative; }
@@ -246,7 +528,101 @@ h2 .cnt.gray { font-size: 11px; padding: 1px 8px; }
 .post-item .del:hover {
   background: #ffe9ef; border-color: #ffc3d5; color: #e05b8b;
 }
-</style>
+
+/* ===== 页签 ===== */
+.tabs { display: flex; gap: 6px; margin-left: auto; margin-right: 16px; }
+.tab {
+  padding: 7px 16px;
+  border: 1px solid rgba(150, 140, 185, 0.3);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  color: #6d6186;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.tab:hover { background: #fff; border-color: rgba(255, 158, 196, 0.5); }
+.tab.on {
+  background: linear-gradient(135deg, #c9a7ff, #ff9ec4);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(200, 160, 220, 0.35);
+}
+
+.grid-single { display: block; }
+
+/* ===== 友人帐编辑 ===== */
+.friends-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+
+.friend-row {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 14px;
+  align-items: start;
+  padding: 14px;
+  border: 1px solid rgba(170, 160, 200, 0.24);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.55);
+}
+.friend-avatar-box {
+  position: relative;
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e8e0f5, #f5e0ec);
+  display: grid; place-items: center;
+  font-size: 22px; font-weight: 700; color: #9b8fb5;
+  cursor: pointer;
+  border: 1px dashed rgba(160, 145, 195, 0.5);
+}
+.friend-avatar-box img { width: 100%; height: 100%; object-fit: cover; }
+.friend-avatar-box:hover { border-color: #c9a7ff; }
+
+.friend-fields { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.friend-fields input {
+  width: 100%;
+  padding: 8px 11px;
+  border: 1px solid rgba(170, 160, 200, 0.3);
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  background: #fff;
+}
+.friend-fields input:focus {
+  outline: none;
+  border-color: #c9a7ff;
+  box-shadow: 0 0 0 3px rgba(201, 167, 255, 0.15);
+}
+
+.friend-del {
+  width: 32px; height: 32px;
+  border: none; border-radius: 8px;
+  background: rgba(255, 110, 130, 0.1);
+  color: #e05a72;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.friend-del:hover { background: rgba(255, 110, 130, 0.2); transform: scale(1.06); }
+
+.friend-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: #b0a8c4;
+  font-size: 13px;
+  border: 1px dashed rgba(170, 160, 200, 0.35);
+  border-radius: 12px;
+}
+
+@media (max-width: 760px) {
+  .friend-row { grid-template-columns: 52px 1fr; }
+  .friend-avatar-box { width: 52px; height: 52px; font-size: 18px; }
+  .friend-del { grid-column: 2; justify-self: end; }
+  .tabs { margin-right: 8px; }
+  .tab { padding: 6px 13px; font-size: 12px; }
+}</style>
 
 <style id="imgToolsStyle">
 .img-tools { display: inline-flex; gap: 8px; align-items: center; margin-left: 10px; }
@@ -262,7 +638,101 @@ h2 .cnt.gray { font-size: 11px; padding: 1px 8px; }
   font-family: inherit;
 }
 .img-tools select:focus { outline: none; border-color: #ff9ec4; }
-</style>
+
+/* ===== 页签 ===== */
+.tabs { display: flex; gap: 6px; margin-left: auto; margin-right: 16px; }
+.tab {
+  padding: 7px 16px;
+  border: 1px solid rgba(150, 140, 185, 0.3);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  color: #6d6186;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.tab:hover { background: #fff; border-color: rgba(255, 158, 196, 0.5); }
+.tab.on {
+  background: linear-gradient(135deg, #c9a7ff, #ff9ec4);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(200, 160, 220, 0.35);
+}
+
+.grid-single { display: block; }
+
+/* ===== 友人帐编辑 ===== */
+.friends-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+
+.friend-row {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 14px;
+  align-items: start;
+  padding: 14px;
+  border: 1px solid rgba(170, 160, 200, 0.24);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.55);
+}
+.friend-avatar-box {
+  position: relative;
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e8e0f5, #f5e0ec);
+  display: grid; place-items: center;
+  font-size: 22px; font-weight: 700; color: #9b8fb5;
+  cursor: pointer;
+  border: 1px dashed rgba(160, 145, 195, 0.5);
+}
+.friend-avatar-box img { width: 100%; height: 100%; object-fit: cover; }
+.friend-avatar-box:hover { border-color: #c9a7ff; }
+
+.friend-fields { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.friend-fields input {
+  width: 100%;
+  padding: 8px 11px;
+  border: 1px solid rgba(170, 160, 200, 0.3);
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  background: #fff;
+}
+.friend-fields input:focus {
+  outline: none;
+  border-color: #c9a7ff;
+  box-shadow: 0 0 0 3px rgba(201, 167, 255, 0.15);
+}
+
+.friend-del {
+  width: 32px; height: 32px;
+  border: none; border-radius: 8px;
+  background: rgba(255, 110, 130, 0.1);
+  color: #e05a72;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.friend-del:hover { background: rgba(255, 110, 130, 0.2); transform: scale(1.06); }
+
+.friend-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: #b0a8c4;
+  font-size: 13px;
+  border: 1px dashed rgba(170, 160, 200, 0.35);
+  border-radius: 12px;
+}
+
+@media (max-width: 760px) {
+  .friend-row { grid-template-columns: 52px 1fr; }
+  .friend-avatar-box { width: 52px; height: 52px; font-size: 18px; }
+  .friend-del { grid-column: 2; justify-self: end; }
+  .tabs { margin-right: 8px; }
+  .tab { padding: 6px 13px; font-size: 12px; }
+}</style>
 </head>
 <body>
 <div class="wrap">
@@ -273,10 +743,13 @@ h2 .cnt.gray { font-size: 11px; padding: 1px 8px; }
       <h1>博客本地管理面板</h1>
       <div class="sub" id="rootPath">正在连接…</div>
     </div>
-    <div class="site-state off" id="siteState">预览服务：检测中…</div>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-tab="posts" type="button">文章</button>
+      <button class="tab" data-tab="friends" type="button">友人帐</button>
+    </div>    <div class="site-state off" id="siteState">预览服务：检测中…</div>
   </header>
 
-  <div class="grid">
+  <div class="grid" id="viewPosts">
     <!-- 左边：编辑区 -->
     <div>
       <div class="card">
@@ -359,8 +832,22 @@ h2 .cnt.gray { font-size: 11px; padding: 1px 8px; }
       </div>
     </div>
   </div>
-</div>
+  </div>
 
+  <!-- ============= 友人帐编辑 ============= -->
+  <div class="grid-single" id="viewFriends" style="display:none;">
+    <div class="card">
+      <h2>友人帐 · 友站列表 <span class="cnt gray" id="friendCount">0 个</span></h2>
+      <div class="hint">保存后写入 <code>source/_data/friends.yml</code>，然后点「一键发布」上线。</div>
+      <div class="friends-list" id="friendsList"></div>
+      <div class="row" style="margin-top:14px;">
+        <button class="btn-primary" id="btnFriendAdd" type="button">+ 添加友站</button>
+        <button class="btn-primary" id="btnFriendSave" type="button">保存友人帐</button>
+        <button class="btn-ghost" id="btnFriendReload" type="button">重新读取</button>
+      </div>
+      <div class="log" id="friendLog"></div>
+    </div>
+  </div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -987,7 +1474,155 @@ h2 .cnt.gray { font-size: 11px; padding: 1px 8px; }
     if (b) b.onclick = function () { setDateInput(""); };
   })();
 
-  loadMeta();
+    /* =========================================================
+     友人帐编辑
+     ========================================================= */
+  var friendState = { list: [], loaded: false };
+
+  function friendLog(msg) {
+    var el = $("friendLog");
+    if (!el) return;
+    el.textContent = (el.textContent ? el.textContent + "\n" : "") + msg;
+    el.scrollTop = el.scrollHeight;
+  }
+
+  function renderFriends() {
+    var box = $("friendsList");
+    if (!box) return;
+    $("friendCount").textContent = friendState.list.length + " 个";
+
+    if (!friendState.list.length) {
+      box.innerHTML = '<div class="friend-empty">还没有友站，点下面「+ 添加友站」</div>';
+      return;
+    }
+
+    box.innerHTML = "";
+    friendState.list.forEach(function (f, i) {
+      var row = document.createElement("div");
+      row.className = "friend-row";
+
+      var av = document.createElement("label");
+      av.className = "friend-avatar-box";
+      av.title = "点一下上传头像";
+      if (f.avatar) {
+        var img = document.createElement("img");
+        img.src = f.avatar;
+        img.alt = f.name || "avatar";
+        img.onerror = function () { av.textContent = (f.name || "?").charAt(0); };
+        av.appendChild(img);
+      } else {
+        av.textContent = (f.name || "?").charAt(0);
+      }
+      var file = document.createElement("input");
+      file.type = "file";
+      file.accept = "image/*";
+      file.style.display = "none";
+      file.onchange = function () {
+        var picked = file.files && file.files[0];
+        if (picked) uploadAvatar(picked, i);
+      };
+      av.appendChild(file);
+      av.onclick = function (e) { if (e.target !== file) file.click(); };
+
+      var fields = document.createElement("div");
+      fields.className = "friend-fields";
+      [["name", "名称", "例如：guiling 的博客"],
+       ["url", "链接", "https://"],
+       ["desc", "描述", "一句话介绍"],
+       ["avatar", "头像地址", "留空用首字，或点左边上传"]
+      ].forEach(function (def) {
+        var inp = document.createElement("input");
+        inp.type = "text";
+        inp.placeholder = def[2];
+        inp.value = f[def[0]] || "";
+        inp.setAttribute("data-k", def[0]);
+        inp.oninput = function () {
+          friendState.list[i][def[0]] = inp.value;
+          if (def[0] === "name" && !friendState.list[i].avatar) av.textContent = (inp.value || "?").charAt(0);
+        };
+        fields.appendChild(inp);
+      });
+
+      var del = document.createElement("button");
+      del.className = "friend-del";
+      del.type = "button";
+      del.textContent = "✕";
+      del.title = "删除这条";
+      del.onclick = function () { friendState.list.splice(i, 1); renderFriends(); };
+
+      row.appendChild(av);
+      row.appendChild(fields);
+      row.appendChild(del);
+      box.appendChild(row);
+    });
+  }
+
+  function uploadAvatar(file, index) {
+    if (file.size > 3 * 1024 * 1024) { toast("图片超过 3MB", true); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      fetch("/api/friends/avatar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ data: reader.result, name: friendState.list[index].name || "avatar" })
+      }).then(function (r) { return r.json(); }).then(function (r) {
+        if (!r.ok) { toast(r.error || "上传失败", true); return; }
+        friendState.list[index].avatar = r.path;
+        renderFriends();
+        toast("头像已上传（记得保存）");
+      }).catch(function () { toast("上传失败", true); });
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function loadFriends() {
+    fetch("/api/friends").then(function (r) { return r.json(); }).then(function (r) {
+      friendState.list = r.list || [];
+      friendState.loaded = true;
+      renderFriends();
+    }).catch(function () {
+      $("friendsList").innerHTML = '<div class="friend-empty">读取失败，检查面板是否在运行</div>';
+    });
+  }
+
+  function saveFriends() {
+    var clean = friendState.list.filter(function (f) { return f.name && f.url; });
+    if (clean.length !== friendState.list.length) toast("有 " + (friendState.list.length - clean.length) + " 条缺名称或链接，已跳过", true);
+    fetch("/api/friends/save", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ list: clean })
+    }).then(function (r) { return r.json(); }).then(function (r) {
+      if (!r.ok) { friendLog("保存失败：" + (r.error || "")); toast(r.error || "保存失败", true); return; }
+      friendLog("已保存 " + r.count + " 条 → source/_data/friends.yml");
+      toast("已保存 " + r.count + " 条");
+      friendState.list = clean;
+      renderFriends();
+    }).catch(function () { friendLog("网络错误"); toast("保存失败", true); });
+  }
+
+  (function bindFriends() {
+    var tabs = $("tabs");
+    if (!tabs) return;
+    tabs.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest(".tab") : null;
+      if (!btn) return;
+      var name = btn.getAttribute("data-tab");
+      Array.prototype.forEach.call(tabs.querySelectorAll(".tab"), function (b) { b.classList.toggle("on", b === btn); });
+      $("viewPosts").style.display = name === "posts" ? "" : "none";
+      $("viewFriends").style.display = name === "friends" ? "" : "none";
+      if (name === "friends" && !friendState.loaded) loadFriends();
+    });
+    $("btnFriendAdd").onclick = function () {
+      friendState.list.push({ name: "", url: "", desc: "", avatar: "" });
+      renderFriends();
+      var inputs = $("friendsList").querySelectorAll('input[data-k="name"]');
+      if (inputs.length) inputs[inputs.length - 1].focus();
+    };
+    $("btnFriendSave").onclick = saveFriends;
+    $("btnFriendReload").onclick = function () { friendState.loaded = false; loadFriends(); friendLog("已重新读取"); };
+  })();
+loadMeta();
 })();
 </script>
 </body>

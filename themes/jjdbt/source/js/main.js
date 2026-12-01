@@ -42,6 +42,38 @@
       all.forEach(function (el) { el.classList.add("is-in"); });
     }
   }
+  /* 关于页：点击复制邮箱 */
+  function initCopyMail() {
+    var btn = document.querySelector("[data-copy-mail]");
+    if (!btn) return;
+    var hint = btn.querySelector("[data-copy-hint]");
+    var mail = btn.getAttribute("data-copy-mail");
+    var timer = null;
+
+    btn.addEventListener("click", function () {
+      var done = function () {
+        btn.classList.add("is-copied");
+        if (hint) hint.textContent = "已复制 ✓";
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          btn.classList.remove("is-copied");
+          if (hint) hint.textContent = "点击复制";
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(mail).then(done, function () {});
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = mail;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  }
   function initLoadingScreen() {
     var screen = document.getElementById("loading-screen");
     var bar = document.getElementById("loading-bar");
@@ -750,6 +782,7 @@
 
     /* 这几件事很轻，立即做 */
     initReveal();
+    initCopyMail();
     initClickParticles();
     wrapTables();
     dedupeTitle();

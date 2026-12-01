@@ -1,0 +1,7 @@
+# 友人帐数据
+# 由管理面板维护，也可以直接编辑这个文件
+
+- name: guiling 的博客
+  url: "https://guiling-js.github.io/"
+  desc: 欢迎各位师傅提出建议，我会持续更新
+  avatar: "https://cdn.jsdelivr.net/gh/guiling-js/Guiling-Js.github.io@main/source/images/head2.jpg"
