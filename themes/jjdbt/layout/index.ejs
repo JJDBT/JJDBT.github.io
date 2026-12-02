@@ -53,9 +53,18 @@
         <img src="/tupian/opt/抠图.webp" alt="动漫角色主视觉" fetchpriority="high" decoding="async">
       </div>
       <div class="stat-grid">
-        <div class="panel stat"><strong><%= site.posts.length %></strong><span>博客文章</span></div>
-        <div class="panel stat"><strong>∞</strong><span>兴趣收藏</span></div>
-        <div class="panel stat"><strong>Live2D</strong><span>互动角色</span></div>
+        <a class="panel stat stat-link" href="/archives/">
+          <strong><%= site.posts.length %></strong><span>博客文章</span>
+          <i class="stat-go" aria-hidden="true">→</i>
+        </a>
+        <a class="panel stat stat-link" href="/about/">
+          <strong>∞</strong><span>兴趣收藏</span>
+          <i class="stat-go" aria-hidden="true">→</i>
+        </a>
+        <a class="panel stat stat-link" href="/about/" onclick="if(document.getElementById('oml2d-stage')){document.getElementById('oml2d-stage').querySelector('canvas')?.dispatchEvent(new Event('click'));return false;}" title="点我试试">
+          <strong>Live2D</strong><span>互动角色</span>
+          <i class="stat-go" aria-hidden="true">↗</i>
+        </a>
       </div>
     </div>
   </section>

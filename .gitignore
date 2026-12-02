@@ -12,3 +12,6 @@ public/
 source/live2d/*.rar
 
 .trash/
+
+# 本地预览脚本（不入库）
+serve.bat

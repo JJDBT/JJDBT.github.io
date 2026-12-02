@@ -98,6 +98,12 @@ ignore:
 ## Themes: https://hexo.io/themes/
 theme: jjdbt
 
+# 站内搜索索引（hexo-generator-search → /search.json）
+search:
+  path: search.json
+  field: post
+  content: true
+
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:

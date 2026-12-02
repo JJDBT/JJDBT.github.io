@@ -60,9 +60,7 @@
           if (hint) hint.textContent = "点击复制";
         }, 1800);
       };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(mail).then(done, function () {});
-      } else {
+      var fallback = function () {
         var ta = document.createElement("textarea");
         ta.value = mail;
         ta.style.position = "fixed";
@@ -71,6 +69,11 @@
         ta.select();
         try { document.execCommand("copy"); done(); } catch (e) {}
         document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(mail).then(done, fallback);
+      } else {
+        fallback();
       }
     });
   }
@@ -279,14 +282,30 @@
   }
 
   var companionStarted = false;
+  var deferredForWidth = false;
   var stageBound = false;
 
   function initCompanion() {
     if (companionStarted) return;
+    /* 窄屏下 CSS 已把看板娘隐藏，就别再白下 11.5MB 的 Core + 模型；
+       窗口拉宽到 1340 以上再补加载一次。deferredForWidth 防止
+       initCompanion 被多次触发时挂上一堆 resize 监听。 */
+    if (window.innerWidth < 1340) {
+      if (!deferredForWidth) {
+        deferredForWidth = true;
+        window.addEventListener("resize", function onGrow() {
+          if (window.innerWidth >= 1340) {
+            window.removeEventListener("resize", onGrow);
+            deferredForWidth = false;
+            initCompanion();
+          }
+        });
+      }
+      return;
+    }
     companionStarted = true;
 
     var bubble = document.getElementById("moeBubble");
-    var fallback = document.getElementById("moeFallback");
     if (!bubble) return;
 
     var hideTimer = null;
@@ -316,24 +335,6 @@
       hideTimer = setTimeout(function () {
         bubble.classList.remove("show");
       }, 4600);
-    }
-
-    /* 兜底：用立绘代替看板娘 */
-    function useFallback() {
-      if (failed) return;
-      failed = true;
-      if (!fallback) return;
-      /* 立绘平时不下载，只有真用到时才赋 src */
-      if (!fallback.getAttribute("src") && fallback.dataset.src) {
-        fallback.src = fallback.dataset.src;
-      }
-      fallback.classList.add("on");
-      fallback.addEventListener("click", function () {
-        say(randomLine());
-      });
-      setTimeout(function () {
-        say(greetingByHour());
-      }, 900);
     }
 
     /* 找到看板娘的宿主元素。
@@ -447,7 +448,8 @@
     function boot(runtime) {
       if (booted || failed) return;
       if (!runtime || typeof runtime.loadOml2d !== "function") {
-        useFallback();
+        /* 没有兜底立绘：加载不到就保持清爽，不再换静态图 */
+        failed = true;
         return;
       }
       /* 必须在 loadOml2d 之前启动，否则第一个气泡会先画出来再被藏 */
@@ -490,26 +492,13 @@
         });
         booted = true;
 
-        /* 模型真起来了就把兜底图撤掉（防止超时后两者同时显示） */
-        if (fallback) fallback.classList.remove("on");
-        var _fbWatch = 0;
-        var _fbTimer = setInterval(function () {
-          _fbWatch++;
-          var stage = document.getElementById("oml2d-stage");
-          if (stage && stage.querySelector("canvas") && fallback) {
-            fallback.classList.remove("on");
-            clearInterval(_fbTimer);
-          }
-          if (_fbWatch > 40) clearInterval(_fbTimer);
-        }, 500);
-
         setTimeout(bindStage, 1200);
         /* 库自带气泡已关闭，进站问候改用自己的气泡 */
         setTimeout(function () {
           say(greetingByHour());
         }, 1500);
       } catch (e) {
-        useFallback();
+        /* 初始化失败就静默结束，不再挂静态立绘 */
       }
     }
 
@@ -532,13 +521,12 @@
               boot(window.OML2D);
               return;
             }
-            if (++_tries > 40) {
-              useFallback();
-              return;
-            }
+            if (++_tries > 40) return;
             setTimeout(waitRuntime, 150);
           })();
-        }, useFallback);
+        }, function () {
+          /* 脚本加载失败：不显示任何替代立绘 */
+        });
       }
 
       /* model3 模型必须先有 Cubism Core，再加载渲染库 */
@@ -547,10 +535,6 @@
         loadModel();
       });
 
-      /* 15 秒内没起来就上兜底立绘 */
-      setTimeout(function () {
-        if (!booted) useFallback();
-      }, 30000);
     }
 
     loadRuntime();

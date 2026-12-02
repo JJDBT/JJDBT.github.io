@@ -618,37 +618,12 @@
   transform: rotate(45deg);
 }
 
-/* 看板娘如果加载失败，用立绘兜底 */
-.moe-fallback {
-  position: fixed;
-  right: 18px;
-  bottom: 0;
-  width: 190px;
-  z-index: 15;
-  cursor: pointer;
-  display: none;
-  filter: drop-shadow(0 14px 26px rgba(120, 132, 180, 0.3));
-  animation: moeFloat 4s ease-in-out infinite;
-}
-
-.moe-fallback.on {
-  display: block;
-}
-
-@keyframes moeFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-9px); }
-}
-
 @media (max-width: 880px) {
   .moe-bubble {
     right: 14px;
     bottom: 190px;
     max-width: 200px;
     font-size: 13px;
-  }
-  .moe-fallback {
-    width: 130px;
   }
 }
 
