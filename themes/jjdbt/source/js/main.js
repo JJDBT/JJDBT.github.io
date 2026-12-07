@@ -495,6 +495,68 @@
 
     /* 点模型 → 说话。
        用「点击坐标是否落在模型区域内」判断，绕开 Shadow DOM 拿不到内部元素的问题 */
+    /* 等模型真正渲染出来再显示舞台。
+       判断依据：画布有非零尺寸 + 已经画过至少一帧（通过 requestAnimationFrame 采样
+       画布内容是否有非透明像素）。
+       超时 20 秒则强制显示，避免网络慢时永远不出现。 */
+    function waitStageReady() {
+      var start = Date.now();
+      var TIMEOUT = 20000;
+      var shown = false;
+
+      function show() {
+        if (shown) return;
+        shown = true;
+        var st = document.getElementById("oml2d-stage") || document.querySelector(".oml2d-stage");
+        if (st) st.classList.add("is-ready");
+      }
+
+      function canvasHasInk(canvas) {
+        try {
+          var w = canvas.width, h = canvas.height;
+          if (!w || !h) return false;
+          /* 只采样中间一小块，避免每帧读全图 */
+          var ctx = canvas.getContext("2d", { willReadFrequently: true });
+          if (!ctx) {
+            /* WebGL 上下文拿不到 2d，退化为"有尺寸就算就绪" */
+            return w > 40 && h > 40;
+          }
+          var sx = Math.floor(w / 2) - 20, sy = Math.floor(h / 3);
+          var d = ctx.getImageData(sx, sy, 40, 40).data;
+          for (var i = 3; i < d.length; i += 4) {
+            if (d[i] > 8) return true;   /* 有非透明像素 */
+          }
+          return false;
+        } catch (e) {
+          /* 跨域或上下文类型不匹配，退回尺寸判断 */
+          return canvas.width > 40 && canvas.height > 40;
+        }
+      }
+
+      (function poll() {
+        if (shown) return;
+
+        var st = document.getElementById("oml2d-stage") || document.querySelector(".oml2d-stage");
+        if (st) {
+          var cv = st.querySelector ? st.querySelector("canvas") : null;
+          var r = st.getBoundingClientRect();
+
+          var sized = r.width > 40 && r.height > 40;
+          var inked = cv ? canvasHasInk(cv) : false;
+
+          if (sized && (inked || Date.now() - start > 6000)) {
+            show();
+            return;
+          }
+        }
+
+        if (Date.now() - start > TIMEOUT) {
+          show();
+          return;
+        }
+        setTimeout(poll, 250);
+      })();
+    }
     function bindStage() {
       if (stageBound) return;
       stageBound = true;
@@ -630,6 +692,12 @@
         booted = true;
 
         setTimeout(bindStage, 1200);
+
+        /* 等模型真正画出来再显示舞台。
+           库自带 slide-in 动画 1 秒就结束，但 9MB 模型要好几秒才渲染完，
+           动画结束时舞台停在半位置，看起来就是"无头"的初音。
+           这里轮询画布是否已画出内容，就绪后才让舞台淡入。 */
+        waitStageReady();
         /* 库自带气泡已关闭，进站问候改用自己的气泡 */
         setTimeout(function () {
           say(greetingByHour());
@@ -674,7 +742,23 @@
 
     }
 
-    loadRuntime();
+    /* 初音延迟加载：首屏先把文章交给用户，网络空闲时再拉 11MB 的模型 */
+    (function scheduleLive2D() {
+      var started = false;
+      function start() {
+        if (started) return;
+        started = true;
+        loadRuntime();
+      }
+      /* 等首屏资源（大图）走完再开始，避免抢带宽 */
+      if (document.readyState === "complete") {
+        setTimeout(start, 400);
+      } else {
+        window.addEventListener("load", function () { setTimeout(start, 400); }, { once: true });
+      }
+      /* 兜底：最多等 6 秒 */
+      setTimeout(start, 6000);
+    })();
   }
 
   /* =========================================================

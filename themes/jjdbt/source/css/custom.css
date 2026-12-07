@@ -1518,3 +1518,22 @@ html:not(.js) [data-reveal] {
 @media (prefers-reduced-motion: reduce) {
   .img-zoom, .iz-stage img, .post-content img.zoomable { transition: none; }
 }
+/* =========================================================
+   初音舞台：等模型真正画出来再显示
+   问题：库自带 slide-in 动画 1 秒就播完，但 9MB 模型要好几秒
+        动画结束时模型还没渲染，舞台停在半位置 → 看起来"无头"
+   方案：模型未就绪时整块隐藏，就绪后淡入
+   ========================================================= */
+.oml2d-stage {
+  opacity: 0;
+  transition: opacity 0.5s ease 0.15s;
+}
+/* 模型出现后由 JS 打上 is-ready */
+.oml2d-stage.is-ready {
+  opacity: 1;
+}
+/* 就绪后关闭库自带的下滑动画，避免二次跳动 */
+.oml2d-stage.is-ready {
+  animation: none !important;
+  transform: none !important;
+}
