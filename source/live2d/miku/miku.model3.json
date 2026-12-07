@@ -3,12 +3,12 @@
   "FileReferences": {
     "Moc": "miku.moc3",
     "Textures": [
-      "miku.1024/texture_00.webp",
-      "miku.1024/texture_01.webp",
-      "miku.1024/texture_02.webp",
-      "miku.1024/texture_03.webp",
-      "miku.1024/texture_04.webp",
-      "miku.1024/texture_05.webp"
+      "miku.1024/texture_00.png",
+      "miku.1024/texture_01.png",
+      "miku.1024/texture_02.png",
+      "miku.1024/texture_03.png",
+      "miku.1024/texture_04.png",
+      "miku.1024/texture_05.png"
     ],
     "Physics": "miku.physics3.json",
     "DisplayInfo": "miku.cdi3.json"
