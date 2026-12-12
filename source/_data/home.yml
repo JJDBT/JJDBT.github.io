@@ -1,0 +1,206 @@
+# 首页互动配置（角色贴纸墙 & 二次元台词签筒）
+# 修改本文件后重新 hexo generate 即可生效
+
+stickers:
+  - side: left
+    name: 伊蕾娜
+    anime: 魔女之旅
+    img: /tupian/opt/伊蕾娜.webp
+    baike: https://baike.baidu.com/item/%E4%BC%8A%E8%95%BE%E5%A8%9C
+    quote: "要问这位旅人是谁——没错，就是我。一边旅行一边把故事写进日记里。"
+    top: "3%"
+    offset: "6px"
+    width: "104px"
+    rot: "-6deg"
+    tape: "pink"
+
+  - side: left
+    name: 洛琪希
+    anime: 无职转生
+    img: /tupian/opt/洛琪希右.webp
+    baike: https://baike.baidu.com/item/%E6%B4%9B%E7%90%AA%E5%B8%8C
+    quote: "只要走出房间迈出第一步，世界就会向你敞开。"
+    postUrl: /2026/11/06/于污泥中重生，以余生护所爱-——《无职转生～到了异世界就拿出真本事～》/
+    top: "16%"
+    offset: "30px"
+    width: "88px"
+    rot: "4deg"
+    tape: "sky"
+
+  - side: left
+    name: 亚托莉
+    anime: ATRI -My Dear Moments-
+    img: /tupian/opt/亚托莉左.webp
+    baike: https://baike.baidu.com/item/%E4%BA%9A%E6%89%98%E8%8E%89/50041942?fromModule=disambiguation
+    quote: "因为我是高性能的嘛！哪怕时间只剩最后一点点，也要微笑。"
+    top: "29%"
+    offset: "2px"
+    width: "112px"
+    rot: "-3deg"
+    tape: "violet"
+
+  - side: left
+    name: 胡桃
+    anime: 原神
+    img: /tupian/opt/胡桃左.webp
+    baike: https://baike.baidu.com/item/%E8%83%A1%E6%A1%83/55490178?fromModule=search-result_lemma
+    quote: "吃饱喝足，阳光正好，今天也要和代码与灵感好好相处哦。"
+    top: "41%"
+    offset: "26px"
+    width: "96px"
+    rot: "5deg"
+    tape: "pink"
+
+  - side: left
+    name: 芙宁娜
+    anime: 原神
+    img: /tupian/opt/芙宁娜左.webp
+    baike: https://baike.baidu.com/item/%E8%8A%99%E5%AE%81%E5%A8%9C
+    quote: "让世界热闹起来吧！舞台上的每一束光，都是为了这一刻。"
+    top: "54%"
+    offset: "4px"
+    width: "100px"
+    rot: "-4deg"
+    tape: "sky"
+
+  - side: right
+    name: 明日香
+    anime: 新世纪福音战士
+    img: /tupian/opt/明日香右.webp
+    baike: https://baike.baidu.com/item/%E6%98%8E%E6%97%A5%E9%A6%99
+    quote: "笨蛋真嗣，不拿出点气势来怎么能行！"
+    top: "6%"
+    offset: "34px"
+    width: "96px"
+    rot: "5deg"
+    tape: "pink"
+
+  - side: right
+    name: 逢坂大河
+    anime: 龙与虎
+    img: /tupian/opt/萌虎右.webp
+    baike: https://baike.baidu.com/item/%E9%80%A2%E5%9D%82%E5%A4%A7%E6%B2%B3
+    quote: "别看我个子小，重要的人和喜欢的事，一样都不会让出去。"
+    top: "16%"
+    offset: "2px"
+    width: "108px"
+    rot: "-4deg"
+    tape: "violet"
+
+  - side: right
+    name: 友利奈绪
+    anime: Charlotte
+    img: /tupian/opt/友利绪奈左.webp
+    baike: https://baike.baidu.com/item/%E5%8F%8B%E5%88%A9%E5%A5%88%E7%BB%AA
+    quote: "记住那个约定了吗？不管去到多远的世界，我都会在这里等你。"
+    postUrl: /2026/06/12/遍历世界拯救所有人，唯独亏欠最爱的你-——《Charlotte》/
+    top: "27%"
+    offset: "22px"
+    width: "88px"
+    rot: "6deg"
+    tape: "sky"
+
+  - side: right
+    name: 惠惠
+    anime: 为美好的世界献上祝福！
+    img: /tupian/opt/惠惠.webp
+    baike: https://baike.baidu.com/item/%E6%83%A0%E6%83%A0
+    quote: "吾名惠惠！红魔族第一的魔法师，每天必须来一发 Explosion！"
+    postUrl: /2026/09/23/市井最真实的英雄，荒诞世界的温柔担当-——《为美好的世界献上祝福！》/
+    top: "37%"
+    offset: "4px"
+    width: "98px"
+    rot: "-5deg"
+    tape: "pink"
+
+  - side: right
+    name: 小鸟游六花
+    anime: 中二病也要谈恋爱
+    img: /tupian/opt/六花.webp
+    baike: https://baike.baidu.com/item/%E5%B0%8F%E9%B8%9F%E6%B8%B8%E5%85%AD%E8%8A%B1
+    quote: "爆裂吧现实！粉碎吧精神！放逐这个世界！"
+    top: "48%"
+    offset: "28px"
+    width: "92px"
+    rot: "4deg"
+    tape: "violet"
+
+  - side: right
+    name: 洛琪希·旅途
+    anime: 无职转生
+    img: /tupian/opt/洛琪希2.webp
+    baike: https://baike.baidu.com/item/%E6%B4%9B%E7%90%AA%E5%B8%8C
+    quote: "就算曾经胆怯过，真正重要的是今天有没有比昨天多踏出半步。"
+    postUrl: /2026/11/06/于污泥中重生，以余生护所爱-——《无职转生～到了异世界就拿出真本事～》/
+    top: "58%"
+    offset: "6px"
+    width: "102px"
+    rot: "-6deg"
+    tape: "sky"
+
+showcase:
+  - id: megumin
+    name: 惠惠
+    anime: 为美好的世界献上祝福！
+    img: /tupian/showcase/cutout-megumin.webp
+    greeting: "呀吼～推开小木门的人就是你吧！今天要不要也来一发满分灵感的 Explosion？"
+    postUrl: /2026/09/23/市井最真实的英雄，荒诞世界的温柔担当-——《为美好的世界献上祝福！》/
+
+  - id: elaina
+    name: 伊蕾娜
+    anime: 魔女之旅
+    img: /tupian/showcase/cutout-elaina.webp
+    greeting: "你好呀旅人，今天刚好路过北塔的小院，要不要逛逛书架再继续赶路？"
+    postUrl: /works/
+
+  - id: nao
+    name: 友利奈绪
+    anime: Charlotte
+    img: /tupian/showcase/cutout-nao.webp
+    greeting: "欢迎光临星之海观察站分部！听听右上角的小曲，顺便在旁边便签墙贴张纸条吧。"
+    postUrl: /about/
+
+  - id: roxy
+    name: 洛琪希
+    anime: 无职转生
+    img: /tupian/showcase/cutout-roxy.webp
+    greeting: "鼓起勇气迈出第一步的话，哪怕只是写下几行代码或随笔，都会变成很棒的回忆哦。"
+    postUrl: /2026/11/06/于污泥中重生，以余生护所爱-——《无职转生～到了异世界就拿出真本事～》/
+
+  - id: furina
+    name: 芙宁娜
+    anime: 原神
+    img: /tupian/showcase/cutout-furina.webp
+    greeting: "哼哼～欢迎来到北塔的小小花园舞台！右边的便签墙也别忘了点亮一颗星星哦～"
+    postUrl: /about/
+
+guestbookSeeds:
+  - id: seed-megumin
+    nick: 惠惠
+    mood: 红魔族打卡
+    color: pink
+    pin: tape
+    time: 12-12
+    msg: "今天也路过北塔的小院啦！顺手贴上一张红魔族认证便签——Explosion！"
+  - id: seed-elaina
+    nick: 伊蕾娜
+    mood: 旅人足迹
+    color: violet
+    pin: tack
+    time: 12-11
+    msg: "旅途正好经过这座粉蓝紫的小站，喝完热茶就继续出发，推荐页的番单很对胃口哦。"
+  - id: seed-nao
+    nick: 友利奈绪
+    mood: 巡查记录
+    color: yellow
+    pin: tape
+    time: 12-10
+    msg: "星之海观察站例行巡查完毕。右上角小瓷碟歌单选曲还不错，准许继续播放。"
+  - id: seed-roxy
+    nick: 洛琪希
+    mood: 温柔寄语
+    color: mint
+    pin: tack
+    time: 12-09
+    msg: "写代码和写文章都一样，每天多迈出半步，回头看时就会是一片风景呢。"
+

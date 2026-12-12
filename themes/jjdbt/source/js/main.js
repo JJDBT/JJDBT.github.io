@@ -162,37 +162,49 @@
     return layer;
   }
 
-  function createClickParticle(layer, x, y) {
+  function createClickParticle(layer, x, y, kind) {
     var particle = document.createElement("span");
-    var size = Math.random() * 9 + 5;
+    var isStar = kind === "star";
+    var size = isStar ? Math.random() * 10 + 9 : Math.random() * 7 + 4;
     var angle = Math.random() * Math.PI * 2;
-    var distance = Math.random() * 90 + 42;
+    var distance = Math.random() * 84 + 38;
     var color = COLORS[Math.floor(Math.random() * COLORS.length)];
+    var spin = (Math.random() - 0.5) * 140;
 
     particle.style.position = "absolute";
     particle.style.left = x + "px";
     particle.style.top = y + "px";
     particle.style.width = size + "px";
     particle.style.height = size + "px";
-    particle.style.borderRadius = "999px";
     particle.style.background = color;
-    particle.style.boxShadow = "0 0 14px " + color;
     particle.style.transform = "translate(-50%, -50%)";
-    particle.style.opacity = "0.9";
+    particle.style.opacity = "0.92";
+
+    if (isStar) {
+      particle.style.clipPath =
+        "polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%)";
+      particle.style.filter = "drop-shadow(0 0 6px " + color + ")";
+    } else {
+      particle.style.borderRadius = "999px";
+      particle.style.boxShadow = "0 0 12px " + color;
+    }
 
     layer.appendChild(particle);
 
     var startedAt = performance.now();
-    var duration = 900 + Math.random() * 600;
+    var duration = 820 + Math.random() * 520;
 
     function animate(now) {
       var progress = Math.min((now - startedAt) / duration, 1);
       var ease = 1 - Math.pow(1 - progress, 3);
       var offsetX = Math.cos(angle) * distance * ease;
-      var offsetY = Math.sin(angle) * distance * ease + 70 * progress * progress;
+      var offsetY = Math.sin(angle) * distance * ease + 58 * progress * progress;
+      var rot = isStar ? " rotate(" + (spin * progress).toFixed(1) + "deg)" : "";
       particle.style.transform =
-        "translate(calc(-50% + " + offsetX + "px), calc(-50% + " + offsetY + "px)) scale(" + (1 - progress * 0.45) + ")";
-      particle.style.opacity = String(0.9 * (1 - progress));
+        "translate(calc(-50% + " + offsetX + "px), calc(-50% + " + offsetY + "px))" +
+        rot +
+        " scale(" + (1 - progress * 0.45) + ")";
+      particle.style.opacity = String(0.92 * (1 - progress));
 
       if (progress < 1) {
         requestAnimationFrame(animate);
@@ -205,10 +217,11 @@
   }
 
   function initClickParticles() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var layer = createParticleLayer();
     document.addEventListener("click", function (event) {
-      for (var i = 0; i < 12; i++) {
-        createClickParticle(layer, event.clientX, event.clientY);
+      for (var i = 0; i < 10; i++) {
+        createClickParticle(layer, event.clientX, event.clientY, i % 3 === 0 ? "star" : "dot");
       }
     });
   }
@@ -251,39 +264,28 @@
     "早点睡啦，不然明天嗓子会哑掉的。"
   ];
 
-  /* 看板娘：初音未来模型 11.5MB，等首屏全部加载完再开始，绝不参与竞争 */
-  var PETS = {
-    /* 默认：初音未来（VTube Studio 版，贴图已降到 1024） */
-    miku: {
-      path: "/live2d/miku/miku.model3.json",
-      scale: 0.062,
-      position: [-32, 14],
-      height: 360,
-      mobileScale: 0.040,
-      mobileHeight: 270,
-      mobilePosition: [-10, 6]
-    },
-    /* 备用：DeepSeek 鲸鱼娘，访问 ?pet=whale 切换 */
-    whale: {
-      path: "/live2d/ds-whale-girl/c_0120.model3.json",
-      scale: 0.048,
-      position: [0, 8],
-      height: 258
-    }
+  /* 看板娘：仅保留初音未来（VTube Studio 版，贴图已降到 1024） */
+  var MIKU_PET = {
+    path: "/live2d/miku/miku.model3.json",
+    scale: 0.062,
+    position: [-32, 14],
+    height: 360
   };
 
-  function pickPet() {
-    var key = "";
-    try {
-      var m = /[?&]pet=([a-z0-9_-]+)/i.exec(window.location.search);
-      if (m) key = m[1].toLowerCase();
-    } catch (e) { /* ignore */ }
-    return PETS[key] ? key : "miku";
-  }
+  var MIKU_EXPRESSIONS = [
+    { name: "比心", label: "比心", line: "给你比个大大大大的心～今天也要开心哦！" },
+    { name: "脸红", label: "脸红", line: "唔…突然靠这么近，会、会脸红的啦！" },
+    { name: "唱歌", label: "唱歌", line: "♪ 啦啦啦～这首新曲只唱给你一个人听！" },
+    { name: "葱", label: "举葱", line: "才、才不是为了吃大葱才一直拿着它的呢！" },
+    { name: "QQ人", label: "QQ人", line: "变成 Q 版形态偷懒一下，嘻嘻～" },
+    { name: "前倾", label: "探头", line: "在看什么有趣的内容？让我也凑近瞧瞧！" },
+    { name: "圈圈", label: "晕圈", line: "呜哇…代码和轮回番一起看，脑袋要转圈圈了…" }
+  ];
 
   var companionStarted = false;
   var deferredForWidth = false;
   var stageBound = false;
+  var oml2dInstance = null;
 
   function initCompanion() {
     if (companionStarted) return;
@@ -311,8 +313,69 @@
     var hideTimer = null;
     var booted = false;
     var failed = false;
+    var ready = false;
+    var currentExpr = "";
+
+    function getPageContextLines() {
+      var pageType = (document.body && document.body.dataset.pageType) || "";
+      var postCats = (document.body && document.body.dataset.postCats) || "";
+      var path = window.location.pathname || "";
+
+      if (pageType === "works" || path.indexOf("/works") === 0) {
+        return [
+          "这些都是北塔反复刷了好几遍的心头好呢！点击卡片可以翻面哦～",
+          "阿库娅又在旁边闹了…不过这几部作品确实超值得看！",
+          "夜之城、费伦还是洛圣都？选一张游戏卡带点开看看吧！"
+        ];
+      }
+      if (pageType === "about" || path.indexOf("/about") === 0) {
+        return [
+          "这片樱花流云是不是很有动画剧场版的感觉～",
+          "听说菜月昴和和真是北塔的偶像…那我可是世界第一的公主殿下！",
+          "右边的信纸卡片可以直接复制邮箱地址，写信给他吧～"
+        ];
+      }
+      if (pageType === "friends" || path.indexOf("/friends") === 0) {
+        return [
+          "夏目风的友人帐！点一下顶上的夜空还可以多召唤几只萤火虫哦～",
+          "下面的空白契约纸可以点开，一键复制友链名片呢。"
+        ];
+      }
+      if (pageType === "archive" || path.indexOf("/archives") === 0) {
+        return [
+          "这么多文章不知道从哪看起？试试顶上的「随机漫游」按钮吧！",
+          "二次元番评和技术折腾都在这儿啦，点标签就能秒筛选～"
+        ];
+      }
+      if (pageType === "post") {
+        if (postCats.indexOf("二次元") > -1) {
+          return [
+            "这篇番评写得很认真呢…看到最后别忘了贴张小心心回应哦！",
+            "读到共鸣的地方，可以点右下角菜单让我陪你一起感叹～"
+          ];
+        }
+        if (postCats.indexOf("网安") > -1 || postCats.indexOf("开发") > -1 || postCats.indexOf("工具") > -1) {
+          return [
+            "哇，硬核技术笔记！我看得脑袋都快冒圈圈了…",
+            "代码块右上角可以直接复制，深夜 Debug 也要注意休息哦！"
+          ];
+        }
+        return [
+          "欢迎慢慢阅读～读完可以给文章留个喜欢贴纸哦！",
+          "觉得太长了可以看看右边的浮动目录，或者左下角调大字号。"
+        ];
+      }
+      return [
+        "欢迎来到北塔的书桌！试试下面的台词签筒，或者戳一戳两侧的角色贴纸～",
+        "最近站里新增了好多小机关，点我旁边的按钮还能换表情哦！"
+      ];
+    }
 
     function randomLine() {
+      var ctxLines = getPageContextLines();
+      if (ctxLines.length && Math.random() < 0.4) {
+        return ctxLines[Math.floor(Math.random() * ctxLines.length)];
+      }
       return MOE_LINES[Math.floor(Math.random() * MOE_LINES.length)];
     }
 
@@ -328,14 +391,83 @@
       return "这么晚了还不睡，当心明天嗓子哑掉哦。";
     }
 
-    function say(text) {
-      bubble.textContent = text;
+    function say(content, opts) {
+      opts = opts || {};
+      if (opts.allowHtml) {
+        bubble.innerHTML = String(content || "");
+      } else {
+        bubble.textContent = String(content || "");
+      }
       bubble.classList.add("show");
       clearTimeout(hideTimer);
       hideTimer = setTimeout(function () {
         bubble.classList.remove("show");
-      }, 4600);
+      }, opts.duration || 4800);
     }
+
+    function getModel() {
+      if (!oml2dInstance) return null;
+      return (oml2dInstance.models && oml2dInstance.models.model) ||
+        (typeof oml2dInstance.getModel === "function" ? oml2dInstance.getModel() : null);
+    }
+
+    function setExpression(name, customLine) {
+      var model = getModel();
+      var exprName = name || "";
+      currentExpr = exprName;
+
+      try {
+        if (model) {
+          var mgr = model.internalModel &&
+            model.internalModel.motionManager &&
+            model.internalModel.motionManager.expressionManager;
+          if (!exprName || exprName === "默认") {
+            currentExpr = "";
+            if (mgr && typeof mgr.resetExpression === "function") {
+              mgr.resetExpression();
+            } else if (typeof model.expression === "function") {
+              model.expression(0);
+            }
+          } else if (typeof model.expression === "function") {
+            model.expression(exprName);
+          }
+          if (typeof model.motion === "function") {
+            model.motion();
+          }
+        }
+      } catch (e) {
+        /* 表情接口异常不阻断气泡反馈 */
+      }
+
+      if (customLine) {
+        say(customLine);
+      } else if (!exprName || exprName === "默认") {
+        say("变回平时认真的样子啦～");
+      } else {
+        for (var i = 0; i < MIKU_EXPRESSIONS.length; i++) {
+          if (MIKU_EXPRESSIONS[i].name === exprName) {
+            say(MIKU_EXPRESSIONS[i].line);
+            break;
+          }
+        }
+      }
+      return currentExpr;
+    }
+
+    function getStageRect() {
+      var host = findStage();
+      return host ? host.getBoundingClientRect() : null;
+    }
+
+    window.__mikuCompanion = {
+      isReady: function () { return ready && booted; },
+      say: say,
+      setExpression: setExpression,
+      getCurrentExpression: function () { return currentExpr; },
+      getPageContextLines: getPageContextLines,
+      getStageRect: getStageRect,
+      expressions: MIKU_EXPRESSIONS.slice()
+    };
 
     /* 找到看板娘的宿主元素。
        渲染库可能把内容塞进 Shadow DOM，所以不能只靠 querySelector */
@@ -370,8 +502,10 @@
       function show() {
         if (shown) return;
         shown = true;
+        ready = true;
         var st = document.getElementById("oml2d-stage") || document.querySelector(".oml2d-stage");
         if (st) st.classList.add("is-ready");
+        document.dispatchEvent(new CustomEvent("miku:ready"));
       }
 
       function canvasHasInk(canvas) {
@@ -437,17 +571,14 @@
 
           /* 点在菜单按钮上就不说话（菜单已关，防万一） */
           var t = event.target;
-          if (t && t.closest && t.closest(".oml2d-menus")) return;
+          if (t && t.closest && (t.closest(".oml2d-menus") || t.closest(".miku-menu-wrap"))) return;
 
           say(randomLine());
 
           /* 顺手让模型做个动作，点起来更有反馈 */
           try {
-            var rt = window.OML2D;
-            if (rt && rt.getModel && rt.getModel()) {
-              var m = rt.getModel();
-              if (m && typeof m.motion === "function") m.motion();
-            }
+            var m = getModel();
+            if (m && typeof m.motion === "function") m.motion();
           } catch (e) {
             /* 动作失败不影响说话 */
           }
@@ -518,16 +649,14 @@
       startTipGuard();
 
       try {
-        var petKey = pickPet();
-        var pet = PETS[petKey];
-            /* 手机端不加载初音：模型 11.5MB 太大，也会挡住正文 */
-            var isMobile = window.matchMedia && window.matchMedia("(max-width: 768px)").matches;
-            if (isMobile) {
-              /* 手机上什么都不做，右下角保持清爽 */
-              booted = true;
-              return;
-            }
-        runtime.loadOml2d({
+        var pet = MIKU_PET;
+        /* 手机端不加载初音：模型 11.5MB 太大，也会挡住正文 */
+        var isMobile = window.matchMedia && window.matchMedia("(max-width: 768px)").matches;
+        if (isMobile) {
+          booted = true;
+          return;
+        }
+        oml2dInstance = runtime.loadOml2d({
           models: [
             {
               path: pet.path,
@@ -650,7 +779,6 @@
     var bar = document.getElementById("filterBar");
     var list = document.getElementById("archiveList");
     var empty = document.getElementById("filterEmpty");
-    var pager = document.getElementById("archivePager");
     var dataEl = document.getElementById("allPostsData");
     if (!bar || !list || !dataEl) return;
 
@@ -700,9 +828,6 @@
 
       list.innerHTML = out.join("");
       if (empty) empty.hidden = out.length !== 0;
-
-      /* 筛选时隐藏整站分页；全部时显示 */
-      if (pager) pager.style.display = filter ? "none" : "";
     }
 
     chips.forEach(function (chip) {

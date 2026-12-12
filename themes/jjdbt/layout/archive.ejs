@@ -1,8 +1,16 @@
 <main class="page-shell">
-  <section class="panel" data-reveal>
-    <p class="eyebrow">Archive</p>
-    <h1 class="page-title"><span class="gradient-text">所有文章</span></h1>
-    <p class="page-lead">共 <%= site.posts.length %> 篇文章</p>
+  <section class="panel archive-hero-panel" data-reveal>
+    <div class="works-hero-top">
+      <div>
+        <p class="eyebrow">Archive</p>
+        <h1 class="page-title"><span class="gradient-text">所有文章</span></h1>
+        <p class="page-lead">共 <%= site.posts.length %> 篇文章，收录番剧长评与技术折腾手记</p>
+      </div>
+      <button type="button" class="button secondary archive-random-btn" id="archiveRandomBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+        随机漫游一篇
+      </button>
+    </div>
   </section>
 
   <section class="section">
@@ -44,7 +52,7 @@
 
     <div class="archive-list" id="archiveList">
       <% var lastYear = -1; %>
-      <% page.posts.forEach(function(post){ %>
+      <% site.posts.sort('-date').forEach(function(post){ %>
         <% var year = date(post.date, 'YYYY'); %>
         <% if (year !== lastYear) { %>
           <% lastYear = year; %>
@@ -70,9 +78,4 @@
     </div>
     <p class="filter-empty" id="filterEmpty" hidden>这个分类下暂时没有文章</p>
   </section>
-
-  <nav class="pagination" id="archivePager">
-    <% if (page.prev) { %><a class="button secondary" href="<%- url_for(page.prev_link) %>">← 上一页</a><% } %>
-    <% if (page.next) { %><a class="button secondary" href="<%- url_for(page.next_link) %>">下一页 →</a><% } %>
-  </nav>
 </main>

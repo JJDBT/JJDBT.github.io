@@ -37,9 +37,53 @@
       <% }); %>
     </div>
 
-    <div class="friends-empty-hint">
-      <p>友人帐上还有空位</p>
-      <p class="friends-empty-sub">如果你也有小站，欢迎来交换链接</p>
-    </div>
+    <section class="friends-contracts-wrap" aria-label="空白契约">
+      <div class="section-head-row">
+        <h2 class="section-title">待揭封的空白契约</h2>
+        <span class="desk-bento-hint">点击任意契约纸，查看交换友链名片</span>
+      </div>
+      <div class="friends-contracts-stage">
+        <button type="button" class="friends-nyanko-accent" id="friendsNyanko" title="戳一戳猫咪老师">
+          <img src="/tupian/deco/nyanko-sensei.webp" alt="猫咪老师" loading="lazy" decoding="async">
+        </button>
+        <div class="friends-contracts-grid">
+          <button type="button" class="contract-slip" data-open-contract>
+            <span class="contract-seal" aria-hidden="true">契</span>
+            <strong>空位待栖 · Ⅰ</strong>
+            <span>点击揭封，复制北塔的名片</span>
+          </button>
+          <button type="button" class="contract-slip" data-open-contract>
+            <span class="contract-seal" aria-hidden="true">缘</span>
+            <strong>空位待栖 · Ⅱ</strong>
+            <span>欢迎二次元与技术同好来串门</span>
+          </button>
+          <button type="button" class="contract-slip" data-open-contract>
+            <span class="contract-seal" aria-hidden="true">友</span>
+            <strong>空位待栖 · Ⅲ</strong>
+            <span>点击切换 YAML / JSON / 纯文本</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel contract-drawer" id="contractDrawer" hidden>
+        <div class="contract-drawer-head">
+          <div>
+            <h3>与北塔缔结友链</h3>
+            <p>把你的「名称 / 链接 / 简介 / 头像」发给 <code>jjdbeita@qq.com</code>，也可以先一键带走我的名片：</p>
+          </div>
+          <button type="button" class="contract-close-btn" id="contractCloseBtn" aria-label="收起契约卡片">×</button>
+        </div>
+        <div class="contract-formats" role="tablist" aria-label="名片格式">
+          <button type="button" class="contract-fmt is-active" data-fmt="yaml">YAML</button>
+          <button type="button" class="contract-fmt" data-fmt="json">JSON</button>
+          <button type="button" class="contract-fmt" data-fmt="text">纯文本</button>
+        </div>
+        <pre class="contract-code" id="contractCode"></pre>
+        <div class="contract-actions">
+          <button type="button" class="button primary" id="contractCopyBtn">一键复制本站名片</button>
+          <a class="button secondary" href="/about/">去关于页写信给我 →</a>
+        </div>
+      </div>
+    </section>
   </div>
 </main>

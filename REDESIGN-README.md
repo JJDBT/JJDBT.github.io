@@ -207,3 +207,42 @@ cd D:/Blog/my-blog && git add -A && git commit -m "redesign: 方向C 版式 + �
 ```
 
 GitHub Actions 会自动构建发布到 jjdbt.github.io。**这一步我没有执行。**
+
+---
+
+## 十、2026-12-11 互动模块化升级（桌面手账 × 二次元游戏 UI）
+
+本次升级同样全部在本地完成，**未执行 commit 与 push**。
+
+### 新增与修改文件
+
+- **配置化数据（推荐以后直接改这几个 YAML）**：
+  - `source/_data/home.yml` —— 首页两侧角色拍立得贴纸墙（11 位角色档案与台词）+ 首页左侧扇形木栅双开门角色抠图橱窗（惠惠 / 伊蕾娜 / 友利奈绪 / 洛琪希 / 芙宁娜）+ 右侧北塔便签墙动漫角色预设便签
+  - `source/_data/works.yml` —— 6 部本命番剧收藏馆（经典官方封面 + 支持直达站内长评）+ 游戏 Top3 Steam 官方封面展柜 + 小暗/阿库娅互动台词
+  - `source/_data/about.yml` —— 5 个可点兴趣标签手账 + 菜月昴/佐藤和真双偶像舞台
+  - `source/_data/music.yml` —— 右上角旋转瓷碟歌单（以轻松治愈二次元日常曲为主，保留《Call of Silence（钢琴版）》，并接通本地《I Really Want to Stay at Your House》MP3）
+- **本地化官图、去背角色图与二次元意象素材**：
+  - `source/tupian/works/` —— 6 部番剧经典封面与 3 款游戏 Steam 官方封面
+  - `source/tupian/deco/` —— 全站透明樱花角饰、流云天空底图、半透明羽化草地底饰（`meadow-footer.webp`）与友人帐官方猫咪老师（`nyanko-sensei.webp`）
+  - `source/tupian/showcase/` —— 由站主本地角色原图精确去背提取的透明抠图（`cutout-megumin.webp` / `cutout-elaina.webp` / `cutout-nao.webp` / `cutout-roxy.webp` / `cutout-furina.webp`）
+  - `source/music/` —— 本地 MP3 音频目录（含已拷贝的 `i-really-want-to-stay-at-your-house.mp3`）
+- **样式与交互增量层**：
+  - `themes/jjdbt/source/css/playful.css` —— 樱花意象装饰层、首页 Hero 代码标签×二次元元素 3D 分层视差舞台、首页左无方框扇形拱顶小木栅 3D 向外双开门与右倾斜便利贴便签墙、全屏纯色无边框通栏页脚（含半透明草地遮罩与双色平铺小徽章）、右上角旋转瓷碟播放器、3D 翻转作品卡、游戏官图展柜、猫咪老师探头贴边定位、初音悬浮互动菜单
+  - `themes/jjdbt/source/js/playful.js` —— 飘落樱花 Canvas、Hero 鼠标分层视差与浮动标签交互、首页随机漫游与贴纸浮卡、扇形木栅双开门切角色、二次元便签墙（角色种子便签、贴星点赞、按钮弹出临时便签与 GitHub 正式留言跳转）、瓷碟歌单播放器、萌宅运行天数动态计算、作品页 3D 翻面与抽卡、关于页标签与偶像切台词、友人帐萤火虫/猫咪老师/契约复制、文末贴纸回应、初音互动菜单
+- **模板、配置与 Live2D**：
+  - `_config.yml` —— 增加 `archive_generator: { per_page: 0 }`，配合 `archive.ejs` / `main.js` 消除文章页假「下一页」分页，一页展示全部文章并支持秒筛选
+  - `themes/jjdbt/layout/layout.ejs`、`index.ejs`、`page.ejs`、`friends.ejs`、`post.ejs`、`archive.ejs`
+  - `themes/jjdbt/layout/_partial/works.ejs`、`themes/jjdbt/layout/_partial/about.ejs`
+  - `source/works/index.md`、`source/about/index.md`（精简为 front-matter，内容由 `_data/*.yml` 驱动）
+  - `source/live2d/miku/miku.model3.json` & `themes/jjdbt/source/js/main.js` —— 注册并唤醒全部 7 种初音表情（`比心` / `脸红` / `唱歌` / `葱` / `QQ人` / `前倾` / `圈圈`），支持页面感知台词与星芒粒子特效
+  - `source/live2d/ds-whale-girl` 已移至 `D:\Blog\_backup\removed-ds-whale-girl` 留底，站点仅保留初音未来
+
+### 单层回退方式
+
+若只想关闭本次互动升级，在 `themes/jjdbt/layout/layout.ejs` 中删掉 `/css/playful.css?v=20261211c` 与 `/js/playful.js?v=20261211c` 的引用、以及 `<canvas id="sakuraCanvas">` / `.site-sakura-canopy` 即可。
+
+### 验证摘要
+
+- `hexo generate` 0 报错；`node -c tools/admin.js` 通过；`public/live2d/ds-whale-girl` 不再存在。
+- 浏览器实测覆盖桌面端（`1440×900`）与移动端（`375×812`）、浅/深色主题：全页面无破图、无横向溢出，樱花抠图无白边，首页随机漫游与贴纸浮卡、作品页经典官图/3D 翻面/游戏展柜、关于页兴趣手账/偶像台词、友人帐猫咪老师/萤火虫/契约复制、文末贴纸回应及初音悬浮互动菜单均实测通过。
+

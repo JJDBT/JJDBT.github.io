@@ -1,0 +1,37 @@
+# 网站右上角小播放器歌单（默认收起，点击后展开，支持播放/切歌）
+# 轻量治愈二次元日常系 + 保留 Call of Silence + 本地夜城怀旧曲
+tracks:
+  - title: "いつもの風景 (一如往常的风景)"
+    artist: "神前暁"
+    from: "凉宫春日的忧郁"
+    neteaseId: "29849547"
+
+  - title: "ハレ晴レユカイ (晴天好心情)"
+    artist: "平野綾 / 茅原実里 / 後藤邑子"
+    from: "凉宫春日的忧郁"
+    neteaseId: "28819598"
+
+  - title: "旅立つ我らに祝福を!"
+    artist: "甲田雅人"
+    from: "为美好的世界献上祝福！"
+    neteaseId: "407677293"
+
+  - title: "天使にふれたよ! (相遇天使)"
+    artist: "放課後ティータイム"
+    from: "轻音少女"
+    neteaseId: "514543069"
+
+  - title: "ふるさとの匂い (故乡的味道 · 口琴版)"
+    artist: "糖风"
+    from: "夏目友人帐"
+    neteaseId: "498912028"
+
+  - title: "Call of Silence（钢琴版）"
+    artist: "Yi Chou"
+    from: "进击的巨人"
+    neteaseId: "1840310903"
+
+  - title: "I Really Want to Stay at Your House"
+    artist: "Sineself"
+    from: "赛博朋克：边缘行者"
+    src: "/music/i-really-want-to-stay-at-your-house.mp3"

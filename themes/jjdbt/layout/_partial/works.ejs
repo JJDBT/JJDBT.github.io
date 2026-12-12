@@ -1,0 +1,151 @@
+<%
+  var worksData = (site.data && site.data.works) ? site.data.works : {};
+  var animes = worksData.animes || [];
+  var games = worksData.games || [];
+  var sideArt = worksData.sideArt || {};
+  var xiaoan = sideArt.xiaoan || {};
+  var akua = sideArt.akua || {};
+%>
+
+<section class="panel works-hero-panel hero-sky-card" data-reveal>
+  <div class="works-hero-top">
+    <div>
+      <p class="eyebrow">Favorite Works</p>
+      <h1 class="page-title"><span class="gradient-text">推荐作品</span></h1>
+      <p class="page-lead">这里只放真正留在心底的心头好。点击任意番剧海报即可翻面，读我的推荐感言并直达站内长评。</p>
+    </div>
+    <button type="button" class="button primary works-random-btn" id="worksRandomBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+      今天看哪部？
+    </button>
+  </div>
+</section>
+
+<section class="section" aria-label="本命番剧收藏馆">
+  <div class="section-head-row">
+    <h2 class="section-title" data-reveal>本命番剧陈列馆</h2>
+    <span class="desk-bento-hint">共 <%= animes.length %> 部 · 点击海报翻看背面长评</span>
+  </div>
+
+  <div class="works-flip-grid" id="worksFlipGrid">
+    <% animes.forEach(function(item){ %>
+    <article class="work-flip-card" data-work-id="<%= item.id %>" data-reveal>
+      <div class="work-flip-inner" tabindex="0" role="button" aria-pressed="false" aria-label="<%= item.title %>，点击翻转查看推荐理由">
+        <!-- 正面：恢复原版「上图下白底正文」清爽感，保留新经典官图 + 点击翻面 -->
+        <div class="work-face work-face-front">
+          <div class="work-cover-wrap" style="--cover-bg: url('<%= item.cover %>')">
+            <img src="<%= item.cover %>" alt="<%= item.title %>经典封面" loading="lazy" decoding="async">
+            <span class="work-tag-badge"><%= item.tag %></span>
+          </div>
+          <div class="work-front-body">
+            <h3><%= item.title %></h3>
+            <p class="work-vibe"><%= item.vibe %></p>
+            <p class="work-short-desc"><%= item.shortDesc %></p>
+            <span class="work-flip-cue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              点击翻面看长评
+            </span>
+          </div>
+        </div>
+
+        <!-- 背面 -->
+        <div class="work-face work-face-back">
+          <div class="work-back-head">
+            <span class="work-back-sub"><%= item.subtitle %></span>
+            <h3><%= item.title %></h3>
+          </div>
+          <blockquote class="work-back-quote"><%= item.quote %></blockquote>
+          <p class="work-back-desc"><%= item.shortDesc %></p>
+          <div class="work-back-actions">
+            <% if (item.postUrl) { %>
+            <a class="button primary work-post-btn" href="<%- url_for(item.postUrl) %>">读我的长评 →</a>
+            <% } %>
+            <% if (item.baikeUrl) { %>
+            <a class="button secondary work-baike-btn" href="<%= item.baikeUrl %>" target="_blank" rel="noopener noreferrer">作品资料 ↗</a>
+            <% } %>
+          </div>
+          <span class="work-flip-back-hint">再点一下翻回海报</span>
+        </div>
+      </div>
+    </article>
+    <% }) %>
+  </div>
+</section>
+
+<!-- 两侧立绘装饰：保留原版站位，升级为可点吐槽气泡 -->
+<div class="works-positioned-art" aria-label="推荐页角色互动装饰">
+  <button type="button"
+    class="works-art works-xiaoan"
+    data-art-name="<%= xiaoan.name || '小暗' %>"
+    data-art-baike="<%= xiaoan.baikeUrl || '' %>"
+    data-art-lines='<%- JSON.stringify(xiaoan.lines || ["在翻谁的收藏夹呢？"]) %>'
+    title="戳一戳小暗">
+    <img src="/tupian/opt/1_小暗左.webp" alt="小暗角色图">
+  </button>
+  <button type="button"
+    class="works-art works-xiaoan-story"
+    data-art-name="<%= xiaoan.name || '小暗' %>"
+    data-art-baike="<%= xiaoan.baikeUrl || '' %>"
+    data-art-lines='<%- JSON.stringify(xiaoan.lines || ["最讨厌H了…"]) %>'
+    title="戳一戳小暗">
+    <img src="/tupian/opt/1_小暗人生.webp" alt="小暗角色图">
+  </button>
+  <button type="button"
+    class="works-art works-akua"
+    data-art-name="<%= akua.name || '阿库娅' %>"
+    data-art-baike="<%= akua.baikeUrl || '' %>"
+    data-art-lines='<%- JSON.stringify(akua.lines || ["快去看看素晴的长评！"]) %>'
+    title="戳一戳阿库娅">
+    <span class="akua-animation" aria-label="阿库娅动态图"></span>
+  </button>
+</div>
+
+<section class="section panel game-ranking" aria-label="我最喜欢的游戏Top3" data-reveal>
+  <p class="eyebrow">Game Showcase</p>
+  <div class="section-head-row">
+    <h2 class="section-title">我最喜欢的游戏 Top3</h2>
+    <span class="desk-bento-hint">点击卡带展开游玩感触</span>
+  </div>
+
+  <ol class="game-cartridge-list" id="gameCartridgeList">
+    <% games.forEach(function(g, idx){ %>
+    <li class="game-cartridge theme-<%= g.theme || 'cyber' %> <%= idx === 0 ? 'is-open' : '' %>">
+      <button type="button" class="game-cartridge-head" aria-expanded="<%= idx === 0 ? 'true' : 'false' %>">
+        <% if (g.cover) { %>
+        <span class="game-cartridge-thumb">
+          <img src="<%= g.cover %>" alt="<%= g.title %>封面" loading="lazy" decoding="async">
+        </span>
+        <% } else { %>
+        <span class="game-cartridge-spine" aria-hidden="true">
+          <span class="game-rank"><%= g.rank %></span>
+          <span class="game-code"><%= g.code %></span>
+        </span>
+        <% } %>
+        <span class="game-cartridge-main">
+          <span class="game-title-row">
+            <strong class="game-title"><%= g.title %></strong>
+            <span class="game-code"><%= g.code %></span>
+          </span>
+          <span class="game-desc"><%= g.desc %></span>
+        </span>
+        <span class="game-cartridge-right">
+          <span class="game-badge"><%= g.badge %></span>
+          <svg class="game-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </span>
+      </button>
+      <div class="game-cartridge-drawer">
+        <div class="game-cartridge-inner">
+          <p class="game-highlight"><%= g.highlight %></p>
+          <% if (g.tags && g.tags.length) { %>
+          <div class="game-tags">
+            <% g.tags.forEach(function(t){ %>
+              <span class="game-tag">#<%= t %></span>
+            <% }) %>
+          </div>
+          <% } %>
+        </div>
+      </div>
+    </li>
+    <% }) %>
+  </ol>
+</section>

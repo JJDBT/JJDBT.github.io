@@ -1,3 +1,9 @@
 <main class="page-shell" data-reveal>
-  <%- page.content %>
+  <% if (page.type === 'works') { %>
+    <%- partial('_partial/works') %>
+  <% } else if (page.type === 'about') { %>
+    <%- partial('_partial/about') %>
+  <% } else { %>
+    <%- page.content %>
+  <% } %>
 </main>

@@ -1,0 +1,129 @@
+# 推荐作品页配置（经典官方封面 + 本命精选）
+# 修改本文件后重新 hexo generate 即可生效
+
+animes:
+  - id: charlotte
+    title: 夏洛特
+    subtitle: Charlotte
+    cover: /tupian/works/charlotte.webp
+    tag: 入坑神作
+    vibe: 超能力 · 约定
+    tape: pink
+    shortDesc: 在拥有超能力的世界中，我拯救了世界，却唯独快忘了你……
+    quote: "不管走遍多少个国家、背负多少人的记忆，最初那句约定一直都在。"
+    postUrl: /2026/06/12/遍历世界拯救所有人，唯独亏欠最爱的你-——《Charlotte》/
+    baikeUrl: https://baike.baidu.com/item/Charlotte/16424706
+
+  - id: mushoku
+    title: 无职转生
+    subtitle: 到了异世界就拿出真本事
+    cover: /tupian/works/mushoku.webp
+    tag: 成长启示
+    vibe: 异世界 · 重生
+    tape: sky
+    shortDesc: 死肥宅转生到异世界就拿出真本事！把遗憾一页页改写成长篇史诗。
+    quote: "真正让人共鸣的不是开挂瞬间，而是他终于敢走出门、直面自己过去的那一刻。"
+    postUrl: /2026/11/06/于污泥中重生，以余生护所爱-——《无职转生～到了异世界就拿出真本事～》/
+    baikeUrl: https://baike.baidu.com/item/%E6%97%A0%E8%81%8C%E8%BD%AC%E7%94%9F%20~%E5%88%B0%E4%BA%86%E5%BC%82%E4%B8%96%E7%95%8C%E5%B0%B1%E6%8B%BF%E5%87%BA%E7%9C%9F%E6%9C%AC%E4%BA%8B~/18158567
+
+  - id: konosuba
+    title: 为美好的世界献上祝福
+    subtitle: KonoSuba
+    cover: /tupian/works/konosuba.webp
+    tag: 快乐源泉
+    vibe: 搞笑日常 · 冒险
+    tape: violet
+    shortDesc: 表面是全员问题儿童的沙雕小队，骨子里却是最真挚的伙伴与男主。
+    quote: "最想成为的偶像男主！嘴上喊着要退队，关键时刻永远站在队友身前。"
+    postUrl: /2026/09/23/市井最真实的英雄，荒诞世界的温柔担当-——《为美好的世界献上祝福！》/
+    baikeUrl: https://baike.baidu.com/item/%E4%B8%BA%E7%BE%8E%E5%A5%BD%E7%9A%84%E4%B8%96%E7%95%8C%E7%8C%AE%E4%B8%8A%E7%A5%9D%E7%A6%8F%EF%BC%81/14583472
+
+  - id: rezero
+    title: Re:从零开始的异世界生活
+    subtitle: Re:ZERO
+    cover: /tupian/works/rezero.webp
+    tag: 灵魂共鸣
+    vibe: 轮回 · 骑士精神
+    tape: pink
+    shortDesc: 没有逆天龙傲天，只有一次次死去又爬起来的普通少年与他的誓言。
+    quote: "哪怕在外人眼里愚蠢至极，我也是独属于你的骑士。"
+    postUrl: /2026/11/20/哪怕在外人眼里愚蠢至极，我也是独属于你的骑士-——《Re从零开始的异世界生活》/
+    baikeUrl: https://baike.baidu.com/item/Re%EF%BC%9A%E4%BB%8E%E9%9B%B6%E5%BC%80%E5%A7%8B%E7%9A%84%E5%BC%82%E4%B8%96%E7%95%8C%E7%94%9F%E6%B4%BB/19529684
+
+  - id: steinsgate
+    title: 命运石之门
+    subtitle: Steins;Gate
+    cover: /tupian/works/steinsgate.webp
+    tag: 封神神作
+    vibe: 科幻 · 世界线
+    tape: sky
+    shortDesc: 只要熬过前十一集看似中二的日常电波，后面的每一分钟都是教科书级神回。
+    quote: "中二病不只是逃避现实，有时更是为了保护最重要的人而戴上的面具。"
+    postUrl: /2026/12/05/命运石之门-熬过前十一集的电波/
+    baikeUrl: https://baike.baidu.com/item/%E5%91%BD%E8%BF%90%E7%9F%B3%E4%B9%8B%E9%97%A8/18574
+
+  - id: aot
+    title: 进击的巨人
+    subtitle: Attack on Titan
+    cover: /tupian/works/aot.webp
+    tag: 十年史诗
+    vibe: 群像 · 宿命
+    tape: violet
+    shortDesc: 从高墙内的绝望到跨越海峡的宏大悲剧，陪伴一整代人长大的十年之梦。
+    quote: "十年一梦，海的那边究竟有什么——这个问题至今每次回想依然令人震颤。"
+    postUrl: /2026/12/07/进击的巨人-十年一梦海的那边究竟有什么/
+    baikeUrl: https://baike.baidu.com/item/%E8%BF%9B%E5%87%BB%E7%9A%84%E5%B7%A8%E4%BA%BA/48759
+
+games:
+  - rank: 1
+    title: 《赛博朋克：2077》
+    badge: Night City
+    code: NC-2077
+    theme: cyber
+    cover: /tupian/works/game-cyberpunk.webp
+    desc: 霓虹夜城、义体未来和强烈的沉浸感，最重要的是它给我的精神启示。
+    highlight: 站在太平洲的雨夜霓虹里听《I Really Want to Stay at Your House》，每次重开档都会为强尼和 V 的告别久久发呆。
+    tags:
+      - 沉浸式夜城
+      - 义体浪漫
+      - 精神启示
+
+  - rank: 2
+    title: 《博德之门 3》
+    badge: RPG 神作
+    code: BG3-D20
+    theme: arcane
+    cover: /tupian/works/game-bg3.webp
+    desc: 自由度、角色塑造和冒险感都很顶，像亲手写一部超长篇奇幻番。
+    highlight: 骰子决定命运、每个队友都有活生生的脾气与故事线，随手一个脑洞都能走出全新的解法。
+    tags:
+      - 剑湾奇幻
+      - D20 骰子
+      - 群像冒险
+
+  - rank: 3
+    title: 《GTA5》
+    badge: 自由都市
+    code: LS-005
+    theme: vice
+    cover: /tupian/works/game-gta5.webp
+    desc: 开放世界的快乐和城市故事感拉满，另一个世界的自由人生。
+    highlight: 伴着洛圣都的夕阳广播在高速路上随便兜风，什么任务都不做就已经很治愈。
+    tags:
+      - 洛圣都夕阳
+      - 开放世界
+      - 自由兜风
+
+sideArt:
+  xiaoan:
+    name: 金色暗影（小暗）
+    baikeUrl: https://baike.baidu.com/item/%E4%BC%8A%E8%8A%99/67296
+    lines:
+      - "在翻谁的收藏夹呢？最讨厌H了…不过这几部作品确实还不错。"
+      - "别乱点卡片，我可是在看守这面作品墙。"
+  akua:
+    name: 阿库娅
+    baikeUrl: https://baike.baidu.com/item/%E9%98%BF%E5%85%8B%E5%A8%85/16834593
+    lines:
+      - "喂！既然都点进推荐页了，还不快去看看我们《素晴》的长评！"
+      - "阿库西斯教欢迎你～（其实只是来凑热闹的智障女神）"
