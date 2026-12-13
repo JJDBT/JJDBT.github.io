@@ -29,7 +29,7 @@
 
   <div class="works-flip-grid" id="worksFlipGrid">
     <% animes.forEach(function(item){ %>
-    <article class="work-flip-card" data-work-id="<%= item.id %>" data-reveal>
+    <article class="work-flip-card" data-work-id="<%= item.id %>">
       <div class="work-flip-inner" tabindex="0" role="button" aria-pressed="false" aria-label="<%= item.title %>，点击翻转查看推荐理由">
         <!-- 正面：恢复原版「上图下白底正文」清爽感，保留新经典官图 + 点击翻面 -->
         <div class="work-face work-face-front">

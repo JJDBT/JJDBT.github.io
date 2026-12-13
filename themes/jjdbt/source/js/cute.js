@@ -231,79 +231,100 @@
      redesign.js 先建好 .lightbox 并绑定单图打开，这里只做增强：
      记录点开的是第几张，再往灯箱里补左右按钮、计数和方向键。
      ======================================================================= */
+  var lbImgs = [];
+  var lbAt = 0;
+  var lbBound = false;
+  var lbCounter = null;
+  var lbPrev = null;
+  var lbNext = null;
+
   function initLightboxNav() {
     var box = $(".lightbox");
     var pic = box && box.querySelector("img");
     if (!box || !pic) return;
 
-    var imgs = $$(".post-content img").filter(function (img) {
+    lbImgs = $$(".post-content img").filter(function (img) {
       return !img.closest("a");
     });
-    if (imgs.length < 2) return;
 
-    var at = 0;
+    if (!lbBound) {
+      lbBound = true;
+      lbCounter = document.createElement("span");
+      lbCounter.className = "lightbox-count";
 
-    var counter = document.createElement("span");
-    counter.className = "lightbox-count";
+      lbPrev = document.createElement("button");
+      lbPrev.type = "button";
+      lbPrev.className = "lightbox-nav prev";
+      lbPrev.setAttribute("aria-label", "上一张");
+      lbPrev.textContent = "‹";
 
-    var prev = document.createElement("button");
-    prev.type = "button";
-    prev.className = "lightbox-nav prev";
-    prev.setAttribute("aria-label", "上一张");
-    prev.textContent = "‹";
+      lbNext = document.createElement("button");
+      lbNext.type = "button";
+      lbNext.className = "lightbox-nav next";
+      lbNext.setAttribute("aria-label", "下一张");
+      lbNext.textContent = "›";
 
-    var next = document.createElement("button");
-    next.type = "button";
-    next.className = "lightbox-nav next";
-    next.setAttribute("aria-label", "下一张");
-    next.textContent = "›";
+      box.appendChild(lbCounter);
+      box.appendChild(lbPrev);
+      box.appendChild(lbNext);
 
-    box.appendChild(counter);
-    box.appendChild(prev);
-    box.appendChild(next);
+      function show(i) {
+        if (!lbImgs.length) return;
+        lbAt = (i + lbImgs.length) % lbImgs.length;
+        var img = lbImgs[lbAt];
+        pic.src = img.currentSrc || img.src;
+        pic.alt = img.alt || "";
+        lbCounter.textContent = lbAt + 1 + " / " + lbImgs.length;
+      }
 
-    function show(i) {
-      at = (i + imgs.length) % imgs.length;
-      var img = imgs[at];
-      pic.src = img.currentSrc || img.src;
-      pic.alt = img.alt || "";
-      counter.textContent = at + 1 + " / " + imgs.length;
+      lbPrev.addEventListener("click", function (e) { e.stopPropagation(); show(lbAt - 1); });
+      lbNext.addEventListener("click", function (e) { e.stopPropagation(); show(lbAt + 1); });
+
+      pic.addEventListener("click", function (e) {
+        if (lbImgs.length < 2) return;
+        e.stopPropagation();
+        var r = pic.getBoundingClientRect();
+        show(e.clientX > r.left + r.width / 2 ? lbAt + 1 : lbAt - 1);
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (!box.classList.contains("on") || lbImgs.length < 2) return;
+        if (e.key === "ArrowLeft") { e.preventDefault(); show(lbAt - 1); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); show(lbAt + 1); }
+      });
     }
 
-    /* 自己的监听在 redesign.js 之后注册，点开时先记下标再刷新计数 */
-    imgs.forEach(function (img, i) {
-      img.addEventListener("click", function () {
-        at = i;
-        counter.textContent = at + 1 + " / " + imgs.length;
+    var multi = lbImgs.length >= 2;
+    lbCounter.style.display = multi ? "" : "none";
+    lbPrev.style.display = multi ? "" : "none";
+    lbNext.style.display = multi ? "" : "none";
+
+    if (multi) {
+      lbImgs.forEach(function (img, i) {
+        if (img.dataset.lbNavBound) return;
+        img.dataset.lbNavBound = "1";
+        img.addEventListener("click", function () {
+          lbAt = i;
+          lbCounter.textContent = lbAt + 1 + " / " + lbImgs.length;
+        });
       });
-    });
-
-    prev.addEventListener("click", function (e) { e.stopPropagation(); show(at - 1); });
-    next.addEventListener("click", function (e) { e.stopPropagation(); show(at + 1); });
-
-    /* 点图片右半边下一张，左半边上一张 */
-    pic.addEventListener("click", function (e) {
-      e.stopPropagation();
-      var r = pic.getBoundingClientRect();
-      show(e.clientX > r.left + r.width / 2 ? at + 1 : at - 1);
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (!box.classList.contains("on")) return;
-      if (e.key === "ArrowLeft") { e.preventDefault(); show(at - 1); }
-      else if (e.key === "ArrowRight") { e.preventDefault(); show(at + 1); }
-    });
+    }
   }
 
   /* =======================================================================
      启动
      ======================================================================= */
-  function boot() {
-    initFontScale();
-    initDock();
+  function reinitCutePage() {
     initReadingTime();
     initHeadingAnchors();
     initLightboxNav();
+  }
+  window.__reinitCutePage = reinitCutePage;
+
+  function boot() {
+    initFontScale();
+    initDock();
+    reinitCutePage();
   }
 
   if (document.readyState === "loading") {

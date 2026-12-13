@@ -966,13 +966,17 @@
   document.addEventListener("DOMContentLoaded", function () {
 
     /* 这几件事很轻，立即做 */
-    initReveal();
-    initCopyMail();
+    function reinitMainPage() {
+      initReveal();
+      initCopyMail();
+      wrapTables();
+      dedupeTitle();
+      initArchiveFilter();
+      initPostToc();
+    }
+    window.__reinitMainPage = reinitMainPage;
+    reinitMainPage();
     initClickParticles();
-    wrapTables();
-    dedupeTitle();
-    initArchiveFilter();
-    initPostToc();
 
     /* 看板娘要下 11.5MB（Core + 运行时 + 模型），绝不参与首屏竞争：
        等 window.load 之后（首屏资源全部下完）再延迟 3 秒才开始，

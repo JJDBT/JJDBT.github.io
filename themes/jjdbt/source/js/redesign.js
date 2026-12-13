@@ -206,13 +206,17 @@
     var imgs = $$(".post-content img");
     if (!imgs.length) return;
 
-    var box = document.createElement("div");
-    box.className = "lightbox";
-    box.setAttribute("role", "dialog");
-    box.setAttribute("aria-modal", "true");
-    box.setAttribute("aria-label", "图片预览");
-    box.innerHTML = '<button class="lightbox-close" type="button" aria-label="关闭">×</button><img alt="">';
-    document.body.appendChild(box);
+    var box = $(".lightbox");
+    var isNewBox = !box;
+    if (isNewBox) {
+      box = document.createElement("div");
+      box.className = "lightbox";
+      box.setAttribute("role", "dialog");
+      box.setAttribute("aria-modal", "true");
+      box.setAttribute("aria-label", "图片预览");
+      box.innerHTML = '<button class="lightbox-close" type="button" aria-label="关闭">×</button><img alt="">';
+      document.body.appendChild(box);
+    }
 
     var pic = box.querySelector("img");
     var lastFocus = null;
@@ -233,19 +237,23 @@
     }
 
     imgs.forEach(function (img) {
+      if (img.dataset.lbBound) return;
+      img.dataset.lbBound = "1";
       img.addEventListener("click", function () {
         if (img.closest("a")) return;
         open(img.currentSrc || img.src, img.alt);
       });
     });
 
-    box.addEventListener("click", function (e) {
-      if (e.target === box || e.target.classList.contains("lightbox-close")) close();
-    });
+    if (isNewBox) {
+      box.addEventListener("click", function (e) {
+        if (e.target === box || e.target.classList.contains("lightbox-close")) close();
+      });
 
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && box.classList.contains("on")) close();
-    });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && box.classList.contains("on")) close();
+      });
+    }
   }
 
   /* =======================================================================
@@ -487,14 +495,19 @@
   /* =======================================================================
      启动
      ======================================================================= */
-  function boot() {
-    initTheme();
-    initMobileNav();
-    initReadingProgress();
+  function reinitRedesignPage() {
     initCodeCopy();
     initLightbox();
     initCardSpotlight();
     initFriendAvatars();
+  }
+  window.__reinitRedesignPage = reinitRedesignPage;
+
+  function boot() {
+    initTheme();
+    initMobileNav();
+    initReadingProgress();
+    reinitRedesignPage();
     initSearch();
   }
 
